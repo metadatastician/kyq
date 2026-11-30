@@ -31,7 +31,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
         with:
           toolchain: nightly-2026-11-01
-      - run: cargo +nightly-2026-11-01 install --locked cargo-fuzz@0.13.1
+      # cargo-fuzz 0.13.1 locks rustix 0.36.5, which no longer builds on the
+      # pinned nightly (reserved rustc_* attributes). Build the tool on the
+      # stable the library uses; the fuzz targets still run on the nightly.
+      - run: rustup toolchain install 1.99.1 --profile minimal
+      - run: cargo +1.99.1 install --locked cargo-fuzz@0.13.1
       - name: Seed from the estate KYAML corpus
         env:
           TARGET: ${{ matrix.target }}
