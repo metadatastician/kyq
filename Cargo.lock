@@ -671,6 +671,7 @@ dependencies = [
  "regex",
  "serde_dhall",
  "serde_json",
+ "sha2",
  "toml_edit 0.22.27",
  "yaml-rust2",
 ]

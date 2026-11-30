@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MPL-2.0
+# The vendored drop in this directory is copied byte for byte from
+# hyperpolymath/ijson-jcs, directory interop/kyq, at this revision. It must be
+# the same revision as the ijson-jcs dependency in Cargo.toml; tests/ijson_jcs_vectors.rs
+# checks both. To move it: copy CONTRACT.adoc, vectors/ and vectors.sha256 from
+# the new revision, change this file and Cargo.toml/Cargo.lock/fuzz/Cargo.lock together.
+repository=https://github.com/hyperpolymath/ijson-jcs
+revision=c7091491ad48b64c19ee9bb754a28186f8e94042
+source=interop/kyq
