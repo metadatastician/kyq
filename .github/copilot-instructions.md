@@ -72,7 +72,7 @@ migration destination is AffineScript.
 
 - Use Podman, never Docker.
 - Name the file `Containerfile`, never `Dockerfile`.
-- Base image: `cgr.dev/chainguard/wolfi-base:latest`.
+- Base images: digest-pinned `docker.io/library/rust:1.99.1-slim-bookworm` (build) and `gcr.io/distroless/cc-debian12:nonroot` (runtime); see `Containerfile`.
 
 ## ABI/FFI
 
