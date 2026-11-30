@@ -104,7 +104,10 @@ Stapeln: metadatastician/stapeln at 33d7e5ee28d8de2170fe8671323c41c8bae221d7.
 The existing Proven-Tests v2 evidence contract has its own pinned taxonomy;
 do not confuse that historical contract with every category in current standards.
 
-The explicit JCS-reading follow-up pins ijson-jcs to
-c7091491ad48b64c19ee9bb754a28186f8e94042. Its new reader and round-trip
-regressions await hosted validation; local heavy validation is held by the
-host-memory coordinator. No prior receipt is promoted to cover this follow-up.
+The native KYQ alpha check used ijson-jcs at
+`599690b0ea6191054fa370ce9bf76c2fe19b57e5` with a locked Rust 1.99.1 build.
+Canonical JCS bytes survived encoding and reparsing, and strict JSON
+rejected the unsafe integer fixture. In the depth probes, text accepted
+127 containers and refused 128. The constructed-value encoder accepted
+128 and refused 129. The previous pin for rollback is
+`c7091491ad48b64c19ee9bb754a28186f8e94042`.
