@@ -4,6 +4,7 @@
 mod capabilities;
 mod dhall_worker;
 mod fix;
+mod ijson_cli;
 use kyq::{Format, MAX_INPUT_BYTES};
 use std::{
     io::{self, Read, Write},
@@ -15,6 +16,11 @@ use std::{
 static ALLOCATOR: cap::Cap<std::alloc::System> = cap::Cap::new(std::alloc::System, usize::MAX);
 
 fn run() -> Result<i32, Box<dyn std::error::Error>> {
+    // Invoked as `ijson-jcs`: speak that tool's CLI contract (see ijson_cli.rs).
+    let raw: Vec<_> = std::env::args_os().collect();
+    if ijson_cli::selected(raw.first()) {
+        return Ok(ijson_cli::main(&raw[1..]));
+    }
     let mut args = std::env::args_os()
         .skip(1)
         .map(|arg| arg.into_string().map_err(|_| "arguments must be UTF-8"))
