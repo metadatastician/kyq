@@ -67,7 +67,7 @@ run *args:
 version:
     cargo run --locked --bin kyq -- --version
 
-# Build the Wolfi image with Podman
+# Build the image with Podman (digest-pinned rust 1.99.1 build stage, distroless cc runtime)
 container-build:
     podman build --file Containerfile --tag localhost/kyq:dev .
 

@@ -116,7 +116,7 @@ https://github.com/hyperpolymath/proven-tests-and-benches[proven-tests-and-bench
 
 == Containers and reproducible environments
 
-`just container-build` builds the Wolfi image with Podman.
+`just container-build` builds the image with Podman from a digest-pinned rust:1.99.1 build stage and a distroless `cc` runtime.
 `just container-run` applies the declared runtime restrictions.
 Guix, mise and provisioning configuration are committed alongside the source.
 link:docs/ASSURANCE.adoc[The acceptance record] tracks actual build qualification

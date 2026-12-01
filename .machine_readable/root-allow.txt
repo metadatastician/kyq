@@ -15,7 +15,7 @@
 Cargo.lock # Locked native dependency closure
 Cargo.toml # Rust library and CLI manifest
 CONTRIBUTING.md # Contributor entrypoint
-Containerfile # Wolfi image definition
+Containerfile # image definition
 Justfile # Build, test, verification and provisioning recipes
 LICENSE # Code licence
 LICENSES # Additional licence texts
