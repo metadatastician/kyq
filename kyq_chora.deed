@@ -74,7 +74,7 @@
       :target-formats ("KYAML" "I-JSON/JCS" "Dhall"))
     (targets
       :primary ("native binary")
-      :secondary ("Wolfi container on Podman")
+      :secondary ("Podman container: rust build stage, distroless cc runtime")
       :experimental ("WASI")))
   (meta
     :version "0.1.0"
