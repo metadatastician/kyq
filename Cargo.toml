@@ -27,6 +27,8 @@ toml_edit = { version = "=0.22.27", default-features = false, features = ["parse
 [dev-dependencies]
 proven-evidence = { git = "https://github.com/hyperpolymath/proven-tests-and-benches", rev = "2e978736732651098022169a6d1680e771eefc3e" }
 proptest = "1.9"
+# Verifies the vendored ijson-jcs vector manifest (already in the lock via other crates).
+sha2 = "=0.10.9"
 
 [[bench]]
 name = "parsing"
