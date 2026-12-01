@@ -509,7 +509,7 @@ dependencies = [
 [[package]]
 name = "ijson-jcs"
 version = "0.1.0"
-source = "git+https://github.com/hyperpolymath/ijson-jcs?rev=c7091491ad48b64c19ee9bb754a28186f8e94042#c7091491ad48b64c19ee9bb754a28186f8e94042"
+source = "git+https://github.com/hyperpolymath/ijson-jcs?rev=599690b0ea6191054fa370ce9bf76c2fe19b57e5#599690b0ea6191054fa370ce9bf76c2fe19b57e5"
 dependencies = [
  "ryu-js",
  "serde",
@@ -575,7 +575,7 @@ dependencies = [
 
 [[package]]
 name = "kyq"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cap",
  "ijson-jcs",
