@@ -38,7 +38,7 @@ not clear this acceptance record.
 * Proof replay at each proposed release revision; the local budget-kernel/model
   runs and planted controls are recorded in verification/README.adoc.
 * Clean launcher installation and upgrade/uninstall lifecycle tests.
-* Wolfi/Podman build, semantic and hostile-input smoke tests; Stapeln bundle,
+* Podman build, semantic and hostile-input smoke tests; Stapeln bundle,
   signature, provenance and admission verification.
 * Hermetic Guix build with an adequate Rust toolchain and all Git inputs sealed.
 * Accessibility/usability and privacy/observability review of the actual CLI.

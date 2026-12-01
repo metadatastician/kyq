@@ -75,7 +75,7 @@ predecessors did.
 
 | `Containerfile`
 | yes
-| Wolfi image definition
+| Image definition
 
 | `Justfile`
 | yes

@@ -90,7 +90,7 @@ W8 part 3, TESTED on base `8f48972` with rustc 1.99.1 and cargo-mutants
 * Live Windows, Linux and macOS CI receipts at the proposed commit.
 * Published-commit CI proof receipts and the open production-refinement obligations.
 * Offline Guix build with all git dependencies and the required Rust compiler.
-* Wolfi/Podman execution, SBOM, signed Stapeln bundle and strict admission evidence.
+* Container qualification in CI (open), the Trivy image scan, SBOM, signed Stapeln bundle and strict admission evidence. See "Container image" below for what has been run.
 * Representative estate consumer acceptance and reviewed pin updates.
 
 These are open acceptance requirements. This document, the presence of a file,
@@ -108,3 +108,29 @@ The explicit JCS-reading follow-up pins ijson-jcs to
 c7091491ad48b64c19ee9bb754a28186f8e94042. Its new reader and round-trip
 regressions await hosted validation; local heavy validation is held by the
 host-memory coordinator. No prior receipt is promoted to cover this follow-up.
+
+== Container image
+
+The `Containerfile` no longer uses Wolfi or a distribution package repository.
+The build stage is `rust:1.99.1-slim-bookworm` and the runtime is Debian 12
+distroless `cc` (`nonroot`), both pinned by digest. The build stage sets
+`RUSTUP_TOOLCHAIN=1.99.1` to match `rust-toolchain.toml`.
+
+Run on 2026-11-30 on a Linux host with Podman 4.9.3:
+
+* `podman build` succeeded with `--locked`.
+* With `--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges`
+  (and `--memory=256m --pids-limit=64` for the I/O cases): `--version` printed
+  `kyq 0.3.0`; JSON `canon` gave `{"a":2,"b":1}`; a valid Dhall document
+  validated (the confined worker runs in that container); an invalid one was
+  refused with `INVALID_DHALL`. The image runs as 65532:65532.
+
+Not run, and not claimed:
+
+* the Trivy HIGH/CRITICAL scan (Trivy was not available on that host);
+* the `Podman container qualification` workflow: it is skipped unless the
+  repository variable `CONTAINER_CI` is `true` and an owned runner with
+  Podman, `just` and Trivy exists, both owner items;
+* SBOM, Stapeln signing and admission;
+* a rebuild that is bit-for-bit reproducible. The base digests pin the inputs;
+  the output was not compared across builds.

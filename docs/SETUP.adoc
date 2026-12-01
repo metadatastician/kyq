@@ -39,7 +39,7 @@ See docs/ASSURANCE.adoc for this outstanding acceptance item.
 
 == Containers
 
-just container-build builds a Wolfi runtime with Podman.
+just container-build builds a distroless runtime with Podman.
 just container-run --help uses a read-only root, no network and no capabilities.
 Only explicitly mounted files are visible. Use stdin for simple conversions.
 The OCI image alone is not a signed Stapeln .ctp bundle: attestations,

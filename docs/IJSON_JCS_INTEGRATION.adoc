@@ -249,3 +249,42 @@ silently different oracle fails the job instead of passing it.
 * Formal proof that the KYAML→JCS pipeline inherits `ijson-jcs`'s determinism
   and idempotence.
 * Upstream proposal to `ijson-jcs` for the large-float round-trip gap above.
+
+== The `ijson-jcs` personality and the vendored vectors
+
+The kyq binary has a second command-line personality. Started under the name
+`ijson-jcs` (a symlink or a copy; `ijson-jcs.exe` on Windows) it speaks the CLI
+contract of `hyperpolymath/ijson-jcs`: `check [--profile tolerant|library|estate-file]`,
+`fix`, `canon`, `check-jsonl`, `fix-jsonl` and `jsonld`, with the `OK` /
+`NOT CANONICAL` / `INVALID` verdict lines and exit codes 0, 1 and 2. It is
+selected by the program name only. Plain `kyq` is unchanged and never reaches
+that code (`src/ijson_cli.rs`). All parsing and canonical-form logic is the
+pinned `ijson-jcs` library; the personality adds only the command surface.
+
+The contract's 24 differential vectors are vendored byte for byte in
+`conformance/ijson-jcs/` with `CONTRACT.adoc`, the `vectors.sha256` manifest and
+a `PIN` file naming the ijson-jcs revision. `tests/ijson_jcs_vectors.rs` checks
+the manifest first, then runs all 24 vectors through the personality; it runs in
+the ordinary `cargo test` jobs. Negative controls: a tampered or extra vector
+breaks the manifest, plain `kyq` fails the vectors, and the PIN must equal the
+`ijson-jcs` rev in `Cargo.toml`.
+
+=== R3 scope
+
+R3 (an integer-shaped float that would render beyond 2^53-1 is refused as
+`UNSAFE_FLOAT_INTEGER`) stays fully in force for plain `kyq`, including
+`--from json`. In the personality, `canon` renders numbers the JCS way, so
+`[1e20]` becomes `[100000000000000000000]` (vector 02, owner ruling 2026-11-30).
+`fix` and `fix-jsonl` in the personality still refuse such a value, because they
+re-read their own output with the strict profile (vector 24). Treat output of
+the personality's `canon` as JCS bytes, not as input that plain `kyq --from json`
+will accept.
+
+=== Moving the pin
+
+Change these together: the `ijson-jcs` `rev` in `Cargo.toml`, `Cargo.lock` and
+`fuzz/Cargo.lock`; the `revision=` line of `conformance/ijson-jcs/PIN`; and the
+copy of `CONTRACT.adoc`, `vectors/` and `vectors.sha256` from `interop/kyq/` of
+that revision. For PR #55 (pin `599690b0…`), take the vectors from that revision
+and re-run `cargo test --test ijson_jcs_vectors`. If its `vectors/` differ from
+the c709149 copy, report the difference rather than editing a vector.
