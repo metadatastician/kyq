@@ -1076,22 +1076,24 @@ or cordoned before feature work.
 
 === 13.7 Active checklist at 2026-11-23
 
+Boxes updated on 2026-12-05 from the evidence at `main` `17d69a4`. Section 13.1 stays a snapshot of `77a622d`.
+
 * [x] Rust candidate integrated into main through PR #30 (W1).
 * [x] Native CLI implemented for KYAML, JSON, JCS, import-free Dhall.
 * [x] Baseline CI suite has reported passing runs; qualifications above.
 * [x] Initial proof spine, Creusot budget contract, Verus budget model exist.
 * [x] This architecture/roadmap reconciliation drafted for review.
 * [ ] Resolve canonical KEP-5295 output versus existing block form.
-* [ ] Resolve R3 strict-domain policy and native 12-row mismatch.
+* [x] Resolve R3 strict-domain policy and native 12-row mismatch (PR #39). At `17d69a4`, `native-diff.mjs` reports 288 of 288 inputs agree with 0 listed divergences.
 * [ ] Resolve resource-budget/profile parity with hostile execution.
-* [ ] Implement and verify TOML validity.
-* [ ] Bound import-free Dhall evaluation.
+* [x] Implement and verify TOML validity (PR #39). Validity only: `validate --from toml` keeps the source bytes and refuses duplicate keys (exit 2).
+* [x] Bound import-free Dhall evaluation (W7, PR #46, with #50, #52 and #54): a worker process limited to 2 s and 256 MiB; imports are refused.
 * [x] Native safe fix and SPDX header preservation (W5, 2026-11-26; D21 (a), A-06). Interior trivia is refused, not preserved.
 * [ ] Freeze executable/CLI capabilities and consumer contract.
 * [ ] Establish strict DEED and dual K9 enforcement with actual validators.
 * [ ] Publish and smoke-test a standalone multi-platform distribution.
 * [ ] Demonstrate four-format estate adoption with no unsafe migrations.
-* [ ] Complete independently claimed formal/PWG grades, or label OPEN.
+* [ ] Complete independently claimed formal/PWG grades, or label OPEN. PWG-3 for 93 of 93 from the receipt (P3, PR #45); PWG-2i and higher stay OPEN (P4 waits on D19, P6 on D13).
 * [ ] Close issues #11/#16 only on receipts; reconcile #4/#5.
 
 === 13.8 Source and review links
