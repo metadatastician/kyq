@@ -45,11 +45,18 @@ complementary Verus grammar and transition invariants.
 to the normative grammar are not yet discharged. Decompose state transitions
 and specify dependency interfaces before extending the verified kernel.
 |KYAML-MAPS
-|`Reader::node` mapping branch
-|Creusot/Pearlite pre-insertion uniqueness invariant; Verus key-set model.
-|OPEN
-|Duplicate rejection is tested. Prove uniqueness over every accepted mapping,
-including escaped keys, and connect the model to the production branch.
+|`bounds/src/lib.rs::admit_key`; called for every key by the mapping branch
+of `src/kyaml.rs::Reader::node`, which refuses the mapping when it returns false
+|Pearlite contract: the admitted keys stay strictly sorted, so no two are equal;
+the result is true exactly when no equal key was admitted before, and then the
+key is inserted; a false result leaves the keys unchanged. Creusot 0.14.0.
+|PROVEN
+|CI run https://github.com/metadatastician/kyq/actions/runs/47526949043/job/145695772632
+on `6f7d86b` (planted controls passed first): nightly-2026-08-03, why3find
+v1.3.0+dev, Alt-Ergo 2.6.4, Z3 5.1.0, cvc5 1.4.1. A local replay on the same
+pins proved `vc_admit_key_T` with Z3. Scope: the decision over decoded key
+strings, so two escaped spellings of one key compare equal. The decoder that
+produces each key string is not in this row (see KYAML-GRAMMAR).
 |KYAML-ALIASES
 |`Reader::node`, `storage_cost`, document-boundary anchor reset
 |Creusot/Pearlite accounting and depth invariants; Verus expansion model.
