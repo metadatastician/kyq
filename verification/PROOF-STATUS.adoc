@@ -58,11 +58,21 @@ pins proved `vc_admit_key_T` with Z3. Scope: the decision over decoded key
 strings, so two escaped spellings of one key compare equal. The decoder that
 produces each key string is not in this row (see KYAML-GRAMMAR).
 |KYAML-ALIASES
-|`Reader::node`, `storage_cost`, document-boundary anchor reset
-|Creusot/Pearlite accounting and depth invariants; Verus expansion model.
-|OPEN
-|Prove that charges cover every retained copy, that completed-node aliases
-preserve depth, and that document boundaries remove all prior anchors.
+|`bounds/src/tree.rs::Store`; `src/kyaml.rs::Reader::node` builds every
+document in it, admits every alias and anchor copy through `admit_copy`, and
+calls `clear` at each document start
+|Pearlite store invariant: each node's storage cost, container height and node
+count equal the equation over its children, and children come first, so the
+figures are those of the expanded tree. `admit_copy` succeeds only when the
+new total is the old total plus the copy's whole cost within the limit and no
+container of the copy reaches the depth limit. After `clear` no node and no
+anchor remain; a lookup returns only a node its anchor names. Creusot 0.14.0.
+|PROVEN
+|CI run https://github.com/metadatastician/kyq/actions/runs/47546204242/job/145755567421
+on `dcc4370` (planted controls passed first; 25 files): nightly-2026-08-03,
+why3find v1.3.0+dev, Alt-Ergo 2.6.4, Z3 5.1.0, cvc5 1.4.1. Not in this row:
+`expand`, which turns the finished store into the output value (tested, not
+proved), and the leaf byte count `str::len` passed in by `Reader::node`.
 |FORMAT-CLOSURE
 |`src/emit.rs`, `src/lib.rs::format_documents`
 |Creusot/Pearlite round-trip contract; Verus semantic-value model.
