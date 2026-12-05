@@ -931,6 +931,9 @@ impl Reader<'_> {
                 )?;
                 self.charge(64, m, path)?;
                 let mut values = serde_json::Map::new();
+                // The keys admitted so far, sorted; the duplicate decision is
+                // the Creusot-verified `kyq_bounds::admit_key` (KYAML-MAPS).
+                let mut keys: Vec<String> = Vec::new();
                 let mut size = 1;
                 loop {
                     let (event, m) = self.next(path)?;
@@ -969,7 +972,7 @@ impl Reader<'_> {
                         ));
                     }
                     let child_path = pointer(path, key);
-                    if values.contains_key(key) {
+                    if !kyq_bounds::admit_key(&mut keys, key.to_owned()) {
                         return Err(located(
                             "DUPLICATE_KEY",
                             "duplicate mapping key",
