@@ -31,7 +31,7 @@ pub fn strictly_sorted<T: OrdLogic>(s: Seq<T>) -> bool {
 #[requires(strictly_sorted(keys.deep_model()))]
 #[ensures(strictly_sorted((^keys).deep_model()))]
 #[ensures(result == !keys.deep_model().contains(key.deep_model()))]
-#[ensures(result ==> exists<i> 0 <= i && i <= keys@.len()
+#[ensures(result ==> exists<i> 0 <= i && i <= keys.deep_model().len()
     && (^keys).deep_model() == keys.deep_model().insert(i, key.deep_model()))]
 #[ensures(!result ==> (^keys).deep_model() == keys.deep_model())]
 pub fn admit_key<T>(keys: &mut Vec<T>, key: T) -> bool
@@ -44,6 +44,7 @@ where
     match keys.binary_search(&key) {
         Ok(_) => false,
         Err(at) => {
+            proof_assert! { 0 <= at@ && at@ <= _before.len() };
             keys.insert(at, key);
             // Hints for the solvers: the new keys are the old ones with `key`
             // at `at`, and every old key below `at` is smaller than it and
