@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: MPL-2.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
-//! Kernels of the native parser, with Pearlite contracts: resource accounting
-//! and the duplicate-key decision for one mapping.
+//! Kernels of the native parser, with Pearlite contracts: resource accounting,
+//! the duplicate-key decision for one mapping, and the value store of one
+//! document ([`tree`]).
 use creusot_std::prelude::*;
+
+pub mod tree;
 
 /// Consume a bounded amount without integer overflow.
 #[ensures(match result {

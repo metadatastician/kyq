@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MPL-2.0
 // SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell
 use crate::{Error, MAX_DEPTH, MAX_EXPANDED_BYTES, NODE_BUDGET, Value};
+use kyq_bounds::tree::{Kind, Refusal, Store};
 use regex::Regex;
 use std::{collections::HashMap, sync::LazyLock};
 use yaml_rust2::{
@@ -760,50 +761,37 @@ struct Reader<'a> {
     text: &'a str,
     lexical: Lexical,
     parser: Parser<std::str::Chars<'a>>,
-    anchors: HashMap<usize, (Value, usize)>,
+    // The document's nodes and anchors; an alias reuses the anchored node's
+    // index, and every copy is admitted by the verified kernel (KYAML-ALIASES).
+    store: Store<Value>,
     nodes: usize,
     bytes: usize,
 }
-// Measure an anchor copy in the context where it will be inserted. The
-// depth carried by the stack counts enclosing containers, excluding the value.
-fn storage_cost(value: &Value, ancestors: usize, m: Marker, path: &str) -> Result<usize, Error> {
-    let mut pending = vec![(value, ancestors)];
-    let mut cost: usize = 0;
-    while let Some((value, depth)) = pending.pop() {
-        if depth >= MAX_DEPTH && (value.is_array() || value.is_object()) {
-            return Err(located(
-                "DEPTH_LIMIT",
-                "expanded alias nesting exceeds limit",
-                m,
-                path,
-            ));
-        }
-        cost = cost.saturating_add(64);
-        match value {
-            Value::String(s) => cost = cost.saturating_add(s.len()),
-            Value::Array(values) => pending.extend(values.iter().map(|v| (v, depth + 1))),
-            Value::Object(map) => {
-                for (key, value) in map {
-                    cost = cost.saturating_add(key.len()).saturating_add(64);
-                    pending.push((value, depth + 1));
-                }
-            }
-            _ => {}
-        }
+fn too_large(m: Marker, path: &str) -> Error {
+    located(
+        "EXPANSION_LIMIT",
+        "expanded storage or alias depth exceeds limit",
+        m,
+        path,
+    )
+}
+// Build the document's value tree from its root, expanding every alias.
+fn expand(store: &Store<Value>, i: usize) -> Value {
+    match &store.slot(i).kind {
+        Kind::Leaf(value, _) => value.clone(),
+        Kind::Seq(children) => Value::Array(children.iter().map(|&c| expand(store, c)).collect()),
+        Kind::Map(entries) => Value::Object(
+            entries
+                .iter()
+                .map(|(key, c)| (key.clone(), expand(store, *c)))
+                .collect(),
+        ),
     }
-    Ok(cost)
 }
 impl Reader<'_> {
     fn charge(&mut self, bytes: usize, m: Marker, path: &str) -> Result<(), Error> {
-        self.bytes =
-            kyq_bounds::consume(self.bytes, bytes, MAX_EXPANDED_BYTES).ok_or_else(|| {
-                located(
-                    "EXPANSION_LIMIT",
-                    "expanded storage or alias depth exceeds limit",
-                    m,
-                    path,
-                )
-            })?;
+        self.bytes = kyq_bounds::consume(self.bytes, bytes, MAX_EXPANDED_BYTES)
+            .ok_or_else(|| too_large(m, path))?;
         Ok(())
     }
     fn next(&mut self, path: &str) -> Result<(Event, Marker), Error> {
@@ -811,13 +799,7 @@ impl Reader<'_> {
             .next_token()
             .map_err(|e| syntax_error(e, self.text, path))
     }
-    fn node(
-        &mut self,
-        event: Event,
-        m: Marker,
-        path: &str,
-        depth: usize,
-    ) -> Result<(Value, usize), Error> {
+    fn node(&mut self, event: Event, m: Marker, path: &str, depth: usize) -> Result<usize, Error> {
         if depth >= MAX_DEPTH
             && matches!(
                 event,
@@ -834,7 +816,7 @@ impl Reader<'_> {
                 path,
             )
         })?;
-        let (value, size, anchor) = match event {
+        let (index, anchor) = match event {
             Event::Scalar(text, style, anchor, tag) => {
                 self.charge(text.len().saturating_add(64), m, path)?;
                 let tag_mark = self
@@ -843,10 +825,16 @@ impl Reader<'_> {
                     .get(&self.lexical.positions.index(m))
                     .copied()
                     .unwrap_or(m);
-                (scalar(&text, style, &tag, m, tag_mark, path)?, 1, anchor)
+                let value = scalar(&text, style, &tag, m, tag_mark, path)?;
+                let bytes = value.as_str().map_or(0, str::len);
+                let index = self
+                    .store
+                    .leaf(value, bytes)
+                    .ok_or_else(|| too_large(m, path))?;
+                (index, anchor)
             }
             Event::Alias(id) => {
-                let (value, size) = self.anchors.get(&id).ok_or_else(|| {
+                let index = self.store.lookup(id).ok_or_else(|| {
                     located(
                         "UNKNOWN_ANCHOR",
                         "alias must refer to a completed node",
@@ -854,6 +842,7 @@ impl Reader<'_> {
                         path,
                     )
                 })?;
+                let size = self.store.slot(index).nodes();
                 self.nodes = kyq_bounds::consume(self.nodes, size.saturating_sub(1), NODE_BUDGET)
                     .ok_or_else(|| {
                     located(
@@ -863,20 +852,24 @@ impl Reader<'_> {
                         path,
                     )
                 })?;
-                self.bytes = kyq_bounds::consume(
-                    self.bytes,
-                    storage_cost(value, depth, m, path)?,
-                    MAX_EXPANDED_BYTES,
-                )
-                .ok_or_else(|| {
-                    located(
-                        "EXPANSION_LIMIT",
-                        "alias copy exceeds storage budget",
-                        m,
-                        path,
-                    )
-                })?;
-                (value.clone(), *size, 0)
+                self.bytes = self
+                    .store
+                    .admit_copy(index, depth, MAX_DEPTH, self.bytes, MAX_EXPANDED_BYTES)
+                    .map_err(|refusal| match refusal {
+                        Refusal::Depth => located(
+                            "DEPTH_LIMIT",
+                            "expanded alias nesting exceeds limit",
+                            m,
+                            path,
+                        ),
+                        Refusal::Bytes => located(
+                            "EXPANSION_LIMIT",
+                            "alias copy exceeds storage budget",
+                            m,
+                            path,
+                        ),
+                    })?;
+                (index, 0)
             }
             Event::SequenceStart(anchor, tag) => {
                 check_tag(
@@ -890,10 +883,9 @@ impl Reader<'_> {
                     path,
                 )?;
                 self.charge(64, m, path)?;
-                let mut values = Vec::new();
-                let mut size = 1;
+                let mut children = Vec::new();
                 loop {
-                    let child_path = pointer(path, &values.len().to_string());
+                    let child_path = pointer(path, &children.len().to_string());
                     let (event, m) = self.next(&child_path).map_err(|mut error| {
                         if matches!(
                             error.code,
@@ -912,11 +904,10 @@ impl Reader<'_> {
                     if event == Event::SequenceEnd {
                         break;
                     }
-                    let (value, child_size) = self.node(event, m, &child_path, depth + 1)?;
-                    size += child_size;
-                    values.push(value);
+                    children.push(self.node(event, m, &child_path, depth + 1)?);
                 }
-                (Value::Array(values), size, anchor)
+                let index = self.store.seq(children).ok_or_else(|| too_large(m, path))?;
+                (index, anchor)
             }
             Event::MappingStart(anchor, tag) => {
                 check_tag(
@@ -930,11 +921,10 @@ impl Reader<'_> {
                     path,
                 )?;
                 self.charge(64, m, path)?;
-                let mut values = serde_json::Map::new();
+                let mut entries: Vec<(String, usize)> = Vec::new();
                 // The keys admitted so far, sorted; the duplicate decision is
                 // the Creusot-verified `kyq_bounds::admit_key` (KYAML-MAPS).
                 let mut keys: Vec<String> = Vec::new();
-                let mut size = 1;
                 loop {
                     let (event, m) = self.next(path)?;
                     if event == Event::MappingEnd {
@@ -959,10 +949,16 @@ impl Reader<'_> {
                             "",
                         ));
                     }
-                    let (key, _) = self.node(event, m, path, depth + 1)?;
-                    let key = key.as_str().ok_or_else(|| {
-                        located("NON_STRING_KEY", "mapping keys must be strings", m, path)
-                    })?;
+                    let key = self.node(event, m, path, depth + 1)?;
+                    let Kind::Leaf(Value::String(key), _) = &self.store.slot(key).kind else {
+                        return Err(located(
+                            "NON_STRING_KEY",
+                            "mapping keys must be strings",
+                            m,
+                            path,
+                        ));
+                    };
+                    let key = key.clone();
                     if key == "<<" {
                         return Err(located(
                             "UNSUPPORTED_MERGE_KEY",
@@ -971,8 +967,8 @@ impl Reader<'_> {
                             path,
                         ));
                     }
-                    let child_path = pointer(path, key);
-                    if !kyq_bounds::admit_key(&mut keys, key.to_owned()) {
+                    let child_path = pointer(path, &key);
+                    if !kyq_bounds::admit_key(&mut keys, key.clone()) {
                         return Err(located(
                             "DUPLICATE_KEY",
                             "duplicate mapping key",
@@ -981,20 +977,23 @@ impl Reader<'_> {
                         ));
                     }
                     let (event, value_mark) = self.next(&child_path)?;
-                    let (value, child_size) =
-                        self.node(event, value_mark, &child_path, depth + 1)?;
-                    size += 1 + child_size;
-                    values.insert(key.to_owned(), value);
+                    let value = self.node(event, value_mark, &child_path, depth + 1)?;
+                    entries.push((key, value));
                 }
-                (Value::Object(values), size, anchor)
+                let index = self.store.map(entries).ok_or_else(|| too_large(m, path))?;
+                (index, anchor)
             }
             _ => return Err(located("YAML_SYNTAX", "expected a value", m, path)),
         };
         if anchor != 0 {
-            self.charge(storage_cost(&value, depth, m, path)?, m, path)?;
-            self.anchors.insert(anchor, (value.clone(), size));
+            // Charged as before, though the anchor now shares the node.
+            self.bytes = self
+                .store
+                .admit_copy(index, depth, MAX_DEPTH, self.bytes, MAX_EXPANDED_BYTES)
+                .map_err(|_| too_large(m, path))?;
+            self.store.anchor(anchor, index);
         }
-        Ok((value, size))
+        Ok(index)
     }
 }
 /// Why `ch` may not appear raw inside a KYAML stream, if it may not.
@@ -1046,7 +1045,7 @@ pub(crate) fn parse(text: &str) -> Result<Vec<Value>, Error> {
         text,
         lexical,
         parser: Parser::new_from_str(text),
-        anchors: HashMap::new(),
+        store: Store::new(),
         nodes: 0,
         bytes: 0,
     };
@@ -1057,11 +1056,11 @@ pub(crate) fn parse(text: &str) -> Result<Vec<Value>, Error> {
             Event::StreamStart | Event::DocumentEnd => {}
             Event::StreamEnd => break,
             Event::DocumentStart => {
-                reader.anchors.clear();
+                reader.store.clear();
                 reader.nodes = 0;
                 let (event, mark) = reader.next("")?;
-                let value = reader.node(event, mark, "", 0)?.0;
-                docs.push(value);
+                let root = reader.node(event, mark, "", 0)?;
+                docs.push(expand(&reader.store, root));
             }
             _ => return Err(located("YAML_SYNTAX", "expected a document", m, "")),
         }
