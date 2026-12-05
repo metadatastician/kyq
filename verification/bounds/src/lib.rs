@@ -39,10 +39,21 @@ where
     T: Ord + DeepModel,
     T::DeepModelTy: OrdLogic,
 {
+    let before = snapshot!(keys.deep_model());
+    let k = snapshot!(key.deep_model());
     match keys.binary_search(&key) {
         Ok(_) => false,
         Err(at) => {
             keys.insert(at, key);
+            // Hints for the solvers: the new keys are the old ones with `key`
+            // at `at`, and every old key below `at` is smaller than it and
+            // every old key from `at` on is larger.
+            proof_assert! { keys.deep_model().len() == before.len() + 1 };
+            proof_assert! { forall<j> 0 <= j && j < at@ ==> keys.deep_model()[j] == before[j] };
+            proof_assert! { keys.deep_model()[at@] == *k };
+            proof_assert! { forall<j> at@ < j && j <= before.len() ==> keys.deep_model()[j] == before[j - 1] };
+            proof_assert! { keys.deep_model().ext_eq(before.insert(at@, *k)) };
+            proof_assert! { strictly_sorted(keys.deep_model()) };
             true
         }
     }
