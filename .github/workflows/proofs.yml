@@ -66,6 +66,21 @@ jobs:
           sudo "$G/bin/guix" archive --authorize < "$G/share/guix/bordeaux.guix.gnu.org.pub"
           echo "$G/bin" >> "$GITHUB_PATH"
 
+      # EXPERIMENT (see PR): cache only Guix's git checkout of the pinned channel,
+      # which is about 13 of the 22 minutes of the next step. Guix authenticates
+      # every commit from the channel introduction on each run, so a stale or
+      # tampered checkout is rejected rather than trusted. The authentication
+      # cache (~/.cache/guix/authentication) is deliberately NOT cached. The
+      # restore key lets a channel bump fetch incrementally from the old clone.
+      - name: Restore the Guix channel checkout
+        id: guix-checkouts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/guix/checkouts
+          key: guix-checkouts-${{ runner.os }}-${{ hashFiles('verification/proofs/channels.scm') }}
+          restore-keys: |
+            guix-checkouts-${{ runner.os }}-
+
       - name: Pinned provers (versions asserted)
         id: toolchain
         run: |
@@ -75,6 +90,20 @@ jobs:
             agda --version | tee /dev/stderr | grep -qF "Agda version ${AGDA_VERSION}"
             coqc --version | tee /dev/stderr | grep -qF "version ${ROCQ_VERSION}"
             lean --version | tee /dev/stderr | grep -qF "version ${LEAN_VERSION}"'
+
+      - name: Report the checkout cache (experiment evidence)
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo "### Guix checkout cache"
+            echo "- cache-hit (exact key): ${{ steps.guix-checkouts.outputs.cache-hit }}"
+            echo "- matched key: ${{ steps.guix-checkouts.outputs.cache-matched-key }}"
+            if [ -d "$HOME/.cache/guix/checkouts" ]; then
+              echo "- checkout dir size after the run: $(du -sh "$HOME/.cache/guix/checkouts" | cut -f1)"
+            else
+              echo "- no \`~/.cache/guix/checkouts\` after the run (cache path is wrong)"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
       # No KYQ_AGDA_VERSION override: the runner asserts the pin itself.
       - name: Agda leg and its negative controls
