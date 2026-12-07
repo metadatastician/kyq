@@ -12,6 +12,13 @@ target/release/kyq --help (append .exe on Windows).
 Use ./launcher.sh --run --help from Bash or just run --help.
 Paths containing spaces are supported by the launcher.
 
+To try an install without touching your Cargo bin directory, run
+`just install-smoke` (or `bash scripts/smoke-prefix-install.sh [PREFIX]`). It
+builds with `cargo install --locked --root` into a temporary prefix, runs the
+installed binary from outside the checkout (version, capabilities, exact
+canonical bytes, refusal of a duplicate key) and removes the prefix. It is a
+local check, not a release receipt.
+
 For managed development, install mise, review mise.toml, run mise trust,
 and install GNU coreutils (`brew install coreutils` on macOS) for bounded
 provisioning commands; its `gtimeout` name is supported. Then run

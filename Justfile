@@ -109,6 +109,10 @@ proofs-lean:
 install:
     cargo install --locked --path .
 
+# Install into a throwaway prefix and smoke-test the installed binary from outside the checkout
+install-smoke *prefix:
+    bash scripts/smoke-prefix-install.sh {{prefix}}
+
 # Independent legacy conformance oracle (not the native implementation)
 conformance:
     node --test conformance/test/*.test.js
