@@ -22,7 +22,8 @@ see link:../../verification/REPLAY-2026-11-16.adoc[the source-hash-bound record]
 Outstanding: broader independent grammar corpus,
 sustained fuzz/mutation campaigns, production refinement, all-platform CI,
 hermetic Guix builds, Stapeln bundle admission and all-forge/local-estate canaries.
-Kubernetes schema validation, arbitrary jq/yq expressions, mutation commands and
-TOML parsing are not implemented by this candidate.
+Kubernetes schema validation, arbitrary jq/yq expressions and mutation commands
+are not implemented by this candidate. TOML 1.0 is validity-only: `validate`
+checks it and refuses every other operation; its source is never rewritten.
 
 No percentage-complete or production-ready claim follows from this status file.
