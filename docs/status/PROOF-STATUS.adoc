@@ -16,12 +16,11 @@ the pinned Guix provers, Agda 2.7.0.1 and Rocq 8.18.0, on commit `65b3204`
 Lean leg.
 The machine-readable receipt (§8.5.1) is
 `verification/receipts/kyq-spine_praxis.deed`. It records the Agda run of
-the P2 lane on `main` at `a06ff20`, and the pinned reader derives PWG-3 for
-all 93 theory rows from it. No row is higher: no recheck leg is RECONCILED.
-The receipt also carries the Rocq leg's CI run on `main` at `a33f2fe`
-(run 51488170558), as a current receipt on 15 `BRIDGE-PENDING` legs that
-count towards no grade. The 15 statement comparisons are pre-reviewed;
-their D19 signature is owed (see "Rocq leg").
+the P2 lane on `main` at `a06ff20`, and the Rocq leg's CI run on `main` at
+`a33f2fe` (run 51488170558). From it the pinned reader derives PWG-2i for
+the 15 Rocq-covered theorems, whose legs a D19 signer signed `RECONCILED`
+on 2026-12-25 (session `01J4QvDfWt9LaafwYz764JZK`; see "Rocq leg"), and
+PWG-3 for the other 78 theory rows, which have no recheck leg.
 This file proves nothing about kyq's code, the JS conformance
 oracle or ijson-jcs. The ledger for kyq's Rust code is
 `verification/PROOF-STATUS.adoc` (Creusot/Pearlite, §5 tokens, no PWG).
@@ -69,12 +68,13 @@ lemmas. Recheck coverage is 15 of 93 Agda theorems: the other 78 have no
 recheck leg in either Rocq or Lean.
 
 Grade census (§8.4 rule 8), as the pinned reader derives it from the
-receipt: *PWG-3 93 of 93; PWG-2i 0 of 93; PWG-2ii 0 of 93; PWG-1 0 of 93;
+receipt: *PWG-3 78 of 93; PWG-2i 15 of 93; PWG-2ii 0 of 93; PWG-1 0 of 93;
 ungraded 0 of 93.*
 
 == Claims
 
-Every row derives `pwg: PWG-3` and `foundation_diverse: false` from the
+The 15 Rocq-covered theorems derive `pwg: PWG-2i` and the other 78 derive
+`pwg: PWG-3`; every row derives `foundation_diverse: false` from the
 receipt. The Agda leg of every row: token `proven` (the kernel accepted the
 term under the §2.1 flags with no escape hatch and with the coverage check
 passing), *checked with the Guix Agda 2.7.0.1 in CI on `a06ff20`*
@@ -185,9 +185,10 @@ re-proved leg stays until a pinned exporter is available.
 
 Correspondence state: per theorem in the "Correspondence register" below,
 with its census. The receipt `verification/receipts/kyq-spine_praxis.deed`
-carries the same state; the runner's PASS line does not decide it. Until a
-signer that D19 admits signs a row, its leg stays `BRIDGE-PENDING` and
-counts towards no grade.
+carries the same state; the runner's PASS line does not decide it. A row
+that a signer D19 admits has signed is `RECONCILED` and counts; an unsigned
+row would stay `BRIDGE-PENDING` and count towards no grade. All 15 are
+signed (2026-12-25).
 
 ==== Statement correspondence (§2.2), P4
 
@@ -259,27 +260,91 @@ This table, with the register census line under it, is the legs record that
 |===
 | Agda theorem | Rocq theorem | Pre-review (not a D19 signature) | D19 signer | §2.2 state
 
-| `leq-total` | `leq_total` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `leq-antisym` | `leq_antisym` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `leq-trans` | `leq_trans` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `canon-nf` | `canon_nf` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `nf-fixed` | `nf_fixed` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `canon-idem` | `canon_idem` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `sorted-unique` | `sorted_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `isort-unique` | `isort_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `no-unique-without-distinct` | `no_unique_without_distinct` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `canon-resp` | `canon_resp` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `nf-unique` | `nf_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `tv-sound` | `tv_sound` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `tv-complete` | `tv_complete` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `tv-iff` | `tv_iff` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
-| `one-arg-not-tv` | `one_arg_not_tv` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `leq-total` | `leq_total` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `leq-antisym` | `leq_antisym` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `leq-trans` | `leq_trans` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `canon-nf` | `canon_nf` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `nf-fixed` | `nf_fixed` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `canon-idem` | `canon_idem` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `sorted-unique` | `sorted_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `isort-unique` | `isort_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `no-unique-without-distinct` | `no_unique_without_distinct` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `canon-resp` | `canon_resp` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `nf-unique` | `nf_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `tv-sound` | `tv_sound` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `tv-complete` | `tv_complete` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `tv-iff` | `tv_iff` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
+| `one-arg-not-tv` | `one_arg_not_tv` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | session `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25 | RECONCILED
 |===
 
-Register census: `RECONCILED` 0 of 15; `BRIDGE-PENDING` 15 of 15.
+Register census: `RECONCILED` 15 of 15; `BRIDGE-PENDING` 0 of 15.
 
 Pre-reviewed with both reviewers agreeing: 15 of 15; `COUNTEREXAMPLE`: 0 of
 15.
+
+===== D19 signature (2026-12-25)
+
+*Signer.* Claude Code session `01J4QvDfWt9LaafwYz764JZK`, created for this
+purpose by the drafting session `01J4QvDfz1YU7QHUKxFJhUN6` (its parent; the
+signer did not draft `KyqSpine.v`, the records above or the pre-review).
+Signed: 15 of 15 `RECONCILED`; left `BRIDGE-PENDING`: 0 of 15.
+
+*Method, in this order.* (1) Read `KyqSpine.v` and the Agda modules
+`KyqPrelude`, `KyqOrder`, `KyqValue`, `KyqUnique`, `KyqRecursive`,
+`KyqCodec`, `KyqModel` at `29afcc5` (the `.agda` files are unchanged from
+`a06ff20`; `KyqSpine.v` sha256 `7f542370…3659`, blob `f22e58e5`, as in
+(d)), and printed every Rocq statement after the sections close with
+`Check`. (2) Wrote an own scratch bridge, `Bridge.v` (outside the
+repository, no receipt), which transcribes each Agda definition the 15
+statements depend on (`cmpN`/`leqStep`/`leq`, `insert`, `isort`, `Sorted`,
+`_∈_`, `SameEl`, `DistinctKeys`, `canon`/`canonL`/`canonO`,
+`NF`/`NFL`/`NFO`, `WF`/`WFL`/`WFO`, `_~_`/`_~L_`/`AllIn`/`Match`,
+`sortedB`/`isNF`, and `Laws`' `c`, `_≈_`, `_≈ᵇ_`, `InDom`, `NormIdem`,
+`RoundTrip`, `NonMalleable`, `Complete`, `CanonicalGate`, `TV`), proves each
+equal or equivalent to its `KyqSpine.v` counterpart, and derives all 15
+Agda-shaped statements from the 15 `KyqSpine.v` theorems: 15 of 15 derived,
+no `Admitted`/`Axiom`/`Parameter`, the four `Print Assumptions` it prints
+closed, and `coqchk -o` on the whole file `Axioms: <none>`. `_~_` is transcribed as one recursion on the left
+value with a direction flag (`d = true` is `v ~ w`, `d = false` is `w ~ v`),
+because Agda's clause `obj ms ~ obj ns = AllIn ms ns × AllIn ns ms` recurses
+into both arguments; that the flag encoding unfolds to Agda's clauses is by
+reading. `one-arg-not-tv` is derived in the model's own form, with
+`isNF o ≡ true` and `c i = (λ v → v) (canon i)`, through a mechanised
+`isNF ⇔ NF`. (3) Only then read records 1 to 15 and the common fields. The
+register's one-line pre-review cells ("both agree") were seen at the start,
+on the same page as the signer's steps; no drafted comparison text was read
+before (2).
+
+*Verdict per record.* Agreement with every record, with these readings the
+signer takes explicitly:
+
+* 7, 8, 9: the Rocq statements are generic in the payload `A` (and 9 adds
+  `a b : A`, `a <> b`). The signer reads a strictly more general Rocq
+  statement whose instance at `A := value Num` (for 9, with `a := VBool
+  true`, `b := VBool false`, `VBool true <> VBool false` by `discriminate`)
+  is kernel-checked equivalent to the Agda statement as a §2.2
+  correspondence. This is the choice record 9 (i) leaves to the signer.
+* 12, 13, 14: `Dom : V → Set` is read as `Dom : V → Prop`, and `Σ`, `×`,
+  `⇔` in `Set` as `exists`, `/\`, `<->` in `Prop` (the common residual).
+  The bridge does not cross that line: its transcribed `Dom` is
+  `Prop`-valued too. Under this reading the statements are the same; Rocq
+  does not recheck the proof-relevant content of Agda's inhabitants.
+* 10, 11: in addition to the pre-reviewers' evidence, the signer's bridge
+  proves its direct transcription of `_~_` equivalent to `sim` in both
+  orientations (`sim2_iff`), so `~ ⇔ sim` rests on the reading of the
+  transcription only, not on a one-step-equation argument.
+* All: the hand transcription of the Agda definitions is a residual by
+  reading, as in every record.
+
+*Where the signer differs from the drafted text.* None changes a verdict.
+The `KyqSpine.v` header comment points to `../agda/README.adoc` for the
+correspondence, which is now recorded here (already noted in (d)).
+
+*Local runs (deviations, no receipt).* Ubuntu `coqc`/`coqchk` 8.18.0 (the CI
+version, not the Guix build; DEV-2 kind): `KyqSpine.v` compiles, 15 of 15
+closed, `coqchk -o` `Axioms: <none>`. Ubuntu Agda 2.6.3 (CI pins 2.7.0.1;
+DEV-1 kind): `agda All.agda` checks every module. `bash
+scripts/grade-receipt.sh --write` then `--check`: both pass.
 
 ===== Fields common to all 15 records
 
@@ -844,7 +909,17 @@ shared generator, reader and git checker of `hyperpolymath/standards` at
 `.github/workflows/proofs.yml` runs `grade-receipt.sh --check` on every pull
 request and push to `main`.
 
-* `PWG-3`: *met for 93 of 93.* The receipt binds the Agda run on `a06ff20`
+* `PWG-2i`: *met for 15 of 93*, the theorems of the Rocq leg: `leq-total`,
+  `leq-antisym`, `leq-trans`, `canon-nf`, `nf-fixed`, `canon-idem`,
+  `sorted-unique`, `isort-unique`, `no-unique-without-distinct`,
+  `canon-resp`, `nf-unique`, `tv-sound`, `tv-complete`, `tv-iff`,
+  `one-arg-not-tv`. Each has, besides the Agda leg below, a `re-proved` Rocq
+  leg with a current receipt (run 51488170558 on `a33f2fe`) whose §2.2
+  comparison a D19 signer signed `RECONCILED` (session
+  `01J4QvDfWt9LaafwYz764JZK`, 2026-12-25; "D19 signature" under "Rocq
+  leg"). `foundation_diverse` stays false. A change to `KyqSpine.v` or to
+  the Agda statements reopens the comparison.
+* `PWG-3`: *met for 93 of 93* (the floor of every row; 78 rows stop here). The receipt binds the Agda run on `a06ff20`
   to its version, flags, invocation (`--no-libraries`: no library), inputs
   manifest (`All.agda` and its import cone, 10 files) and trusted base (the
   4 postulates of the prover-supplied `Agda.Primitive`, by name and binding,
@@ -852,16 +927,12 @@ request and push to `main`.
   reported no axioms. If an input changes, the receipt no longer matches
   the tree and the gate fails until a new run is recorded.
 
-Rungs not yet met, for every theory row:
+Rungs not yet met:
 
-* `PWG-2i`: needs one counted recheck leg. The Rocq leg is `re-proved`,
-  covers 15 of 93 theorems and has a current receipt, but all 15 legs are
-  `BRIDGE-PENDING`: their comparisons are pre-reviewed and their D19
-  signature is owed (P4). Once a D19 signer signs a subset, the reader
-  derives `PWG-2i` for exactly that subset, with no new run, as long as
-  `KyqSpine.v` is unchanged.
-* `PWG-2ii`: needs the Lean leg as well; it is `unavailable`.
-* `PWG-1`: needs current per-commit receipts for every counted witness.
+* `PWG-2i`, for the other 78 rows: needs one counted recheck leg; they have
+  no Rocq or Lean leg.
+* `PWG-2ii`, for every row: needs the Lean leg as well; it is `unavailable`.
+* `PWG-1`, for every row: needs current per-commit receipts for every counted witness.
 
 == What is NOT proven
 
