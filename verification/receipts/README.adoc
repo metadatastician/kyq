@@ -22,4 +22,17 @@ Commands (from a full clone with `origin/main` fetched; they need `bun`,
   `bash scripts/grade-receipt.sh --record rows`: record a new passing run.
 
 When a spine input changes, `--check` fails until a run of the new inputs
-is recorded: the old receipt no longer describes the tree.
+is recorded: the old receipt no longer describes the tree. That holds for
+the Rocq leg too: its row records the CI run 51488170558 on `a33f2fe`, whose
+only input is `verification/proofs/rocq/KyqSpine.v`. A change to that file
+needs a new `--run-row rocq` row from a passing run of the changed file.
+
+A Rocq leg counts towards a grade only when its §2.2 comparison is signed
+`RECONCILED` by a signer that owner ruling D19 admits. The signer edits the
+"Correspondence register" in `docs/status/PROOF-STATUS.adoc` and its census
+line, the same ids go into `ROCQ_RECONCILED` in `scripts/grade-receipt.sh`,
+and then `bash scripts/grade-receipt.sh --write` rewrites the receipt and
+`--check` confirms it. No new run row is needed while `KyqSpine.v` is
+unchanged. The gate checks the signer cell's text, not who wrote it: the
+review of the signing commit establishes who signed (PROOF-STATUS, "What a
+D19 signer does").

@@ -306,7 +306,7 @@ leg_rocq() {
   done
   run_controls "$here/rocq/controls" "$rocq_controls" "coqc -R . KyqProofs" v
   rm -f ./*.vo ./*.vok ./*.vos ./*.glob ./.*.aux ./.lia.cache controls/*.glob controls/.*.aux
-  echo "PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)"
+  echo "PASS: Rocq leg (re-proved; its §2.2 state and any grade come from verification/receipts/kyq-spine_praxis.deed, not from this run)"
 }
 
 leg_lean() {

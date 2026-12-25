@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 = Proof Status — kyq
-:revdate: 2026-11-26
+:revdate: 2026-12-25
 
 The per-claim proof record for kyq in the sense of
 `hyperpolymath/standards` `3-practice/PROOF-POLICY.adoc` §8.5. A row says
@@ -18,16 +18,25 @@ The machine-readable receipt (§8.5.1) is
 `verification/receipts/kyq-spine_praxis.deed`. It records the Agda run of
 the P2 lane on `main` at `a06ff20`, and the pinned reader derives PWG-3 for
 all 93 theory rows from it. No row is higher: no recheck leg is RECONCILED.
+The receipt also carries the Rocq leg's CI run on `main` at `a33f2fe`
+(run 51488170558), as a current receipt on 15 `BRIDGE-PENDING` legs that
+count towards no grade. The 15 statement comparisons are pre-reviewed;
+their D19 signature is owed (see "Rocq leg").
 This file proves nothing about kyq's code, the JS conformance
 oracle or ijson-jcs. The ledger for kyq's Rust code is
 `verification/PROOF-STATUS.adoc` (Creusot/Pearlite, §5 tokens, no PWG).
 
-*Home.* The spine is theory, and kyq is not meant to be its home. It is
-placed here *provisionally* until owner decision D13 names the theory home
-(open; see `verification/proofs/agda/README.adoc` for the arms and the
-verify-canon M8 caveat). §8.5 records a grade in the theorem's home
-repository, so these rows, the controls and any receipts move with the
-spine when D13 is ruled.
+*Home (owner ruling D13, 2026-12-25: split).* The generic theory (the
+canonical form, Faithful≈ and the two-argument TV theorems, which kyq and
+kyX both depend on) is to be admitted to the mathesis theory shelf and
+graded there. The kyq-profile part (I-JSON number profile, R3 limits,
+KYAML) stays in kyq and will import the generic part at a pinned commit.
+The classification of the 93 theorems is
+`docs/architecture/D13-THEORY-SPLIT.adoc`: generic 58 of 93, kyq-profile 35
+of 93. The move is not done yet; until it is, every row stays here. §8.5
+records a grade in the theorem's home repository, so after the move the
+generic rows' kyq receipts become `superseded` and mathesis issues fresh
+ones.
 
 == Vocabulary
 
@@ -47,7 +56,7 @@ spine when D13 is ruled.
 | Prover | Stated | Checked | Notes
 
 | Agda (source of truth) | 93 | 93 | `agda --safe --without-K --cubical-compatible --no-libraries All.agda`, Agda *2.7.0.1* from Guix in CI (2026-11-19); the earlier local runs used 2.6.3 (DEV-1). Development postulates: 0. 9 modules. The runner checks that every module is in the cone Agda checked.
-| Rocq (recheck, `re-proved`) | 15 | 15 | `coqc` 8.18.0 from Guix in CI (2026-11-19), with `coqchk -o` reporting no axioms; the earlier local runs used the Ubuntu package (DEV-2). 15 of 15 `Print Assumptions` report "Closed under the global context". Covers 15 of the 93 Agda theorems.
+| Rocq (recheck, `re-proved`) | 15 | 15 | `coqc` 8.18.0 from Guix in CI (2026-11-19; recorded in the receipt from run 51488170558 on `a33f2fe`, 2026-12-24), with `coqchk -o` reporting no axioms; the earlier local runs used the Ubuntu package (DEV-2). 15 of 15 `Print Assumptions` report "Closed under the global context". Covers 15 of the 93 Agda theorems. §2.2 state: per theorem in the "Correspondence register" under "Rocq leg", whose census line `scripts/grade-receipt.sh` checks against the register rows.
 | Lean 4 (recheck) | 0 | 0 | No toolchain (see "Lean leg"). 0 of 93. Planned first tranche: the 15 theorems the Rocq leg covers.
 | Idris2 (engineering, P2) | 0 | 0 | Not started.
 | Negative controls, Agda | 9 | 9 refused | Each refused with its expected message.
@@ -71,7 +80,9 @@ term under the §2.1 flags with no escape hatch and with the coverage check
 passing), *checked with the Guix Agda 2.7.0.1 in CI on `a06ff20`*
 (https://github.com/metadatastician/kyq/actions/runs/45261060651[run
 45261060651]), with a current §8.5.1 receipt.
-The Rocq and Lean columns give route; §5 token; §2.2 state.
+The Rocq and Lean columns give route; §5 token; §2.2 state. For the 15
+Rocq-covered theorems the state is not typed here: "see register" points
+to the "Correspondence register" under "Rocq leg", the one record of it.
 
 The "Catalogue id" column cites only ids that exist in
 `docs/PROOF_OBLIGATIONS.adoc`. "Design / proposed id" cites ids from the
@@ -82,26 +93,26 @@ not yet in it (see below).
 |===
 | Agda result (module) | Statement (informal) | Catalogue id | Design / proposed id | Rocq leg | Lean leg
 
-| `leq-total`, `leq-antisym`, `leq-trans` (KyqOrder) | UTF-16 code-unit member order is a total order | JCS-4 (order part only) | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
-| `canon-nf`, `nf-fixed` (KyqValue) | canon lands in normal forms; fixes every normal form | JCS-6 (value level) | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
-| `canon-idem` (KyqValue) | `canon (canon v) ≡ canon v` | JCS-6 (value level) | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
+| `leq-total`, `leq-antisym`, `leq-trans` (KyqOrder) | UTF-16 code-unit member order is a total order | JCS-4 (order part only) | — | re-proved; `proven`; see register | unavailable; `open`
+| `canon-nf`, `nf-fixed` (KyqValue) | canon lands in normal forms; fixes every normal form | JCS-6 (value level) | — | re-proved; `proven`; see register | unavailable; `open`
+| `canon-idem` (KyqValue) | `canon (canon v) ≡ canon v` | JCS-6 (value level) | — | re-proved; `proven`; see register | unavailable; `open`
 | `nf-covered`, `image-nf`, `isort-perm`, `canon-not-id` (KyqValue) | image canon = NF; sorting permutes; canon is a proper retraction | JCS-6 (value level) | — | route unset; `open` | unavailable; `open`
-| `sorted-unique`, `isort-unique` (KyqUnique) | one object level: same members + distinct names ⇒ same sorted list | JCS-5(a), one level | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
-| `no-unique-without-distinct` (KyqUnique) | without distinct names, one-level uniqueness is false | JCS-1 (necessity only) | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
-| `canon-resp` (KyqRecursive) | well-formed values equal up to member order at every depth canonicalise equally | JCS-5(a), value level, recursive | — | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
+| `sorted-unique`, `isort-unique` (KyqUnique) | one object level: same members + distinct names ⇒ same sorted list | JCS-5(a), one level | — | re-proved; `proven`; see register | unavailable; `open`
+| `no-unique-without-distinct` (KyqUnique) | without distinct names, one-level uniqueness is false | JCS-1 (necessity only) | — | re-proved; `proven`; see register | unavailable; `open`
+| `canon-resp` (KyqRecursive) | well-formed values equal up to member order at every depth canonicalise equally | JCS-5(a), value level, recursive | — | re-proved; `proven`; see register | unavailable; `open`
 | `canon-resp-needs-wf` (KyqRecursive) | without WF, recursive JCS-5(a) is false | JCS-1 (necessity only) | — | route unset; `open` | unavailable; `open`
-| `nf-unique` (KyqRecursive) | uniqueness of the canonical representative in each class | JCS-5(a), value level | S1.c | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
+| `nf-unique` (KyqRecursive) | uniqueness of the canonical representative in each class | JCS-5(a), value level | S1.c | re-proved; `proven`; see register | unavailable; `open`
 | `canon-wf`, `~-canon`, `ker-sound`, `ker-canon` (KyqRecursive) | ker canon = "same up to member order" on well-formed values | JCS-5(a), value level | S1.c (≈ = ker p) | route unset; `open` | unavailable; `open`
 | `canon-measure`, `canon-depth`, `canon-nodes`, `canon-bytes`, `verdict-canon`, `within-canon` (KyqMeasure) | every member-order-blind measure is invariant under canon; the R3 depth (containers), node (keys excluded) and UTF-8 string-byte budgets are closed under canon, with the same typed verdict | SEC-1 (budget closure under canon only) | ruling R3 | route unset; `open` | unavailable; `open`
 | `depth-scalar`, `depth-empty`, `depth-leaf-free`, `depth-nested`, `nodes-keys-excluded`, `bytes-keys-included` (KyqMeasure) | the three measures agree with `conformance/src/budgets.js` on small values | — | ruling R3 | route unset; `open` | unavailable; `open`
-| `tv-sound`, `tv-complete`, `tv-iff` (KyqCodec) | two-argument TV: `tv(in,out) ⇔ in ∈ Dom ∧ out = c(p in)` | — | proposed TV-1 (design P4) | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
+| `tv-sound`, `tv-complete`, `tv-iff` (KyqCodec) | two-argument TV: `tv(in,out) ⇔ in ∈ Dom ∧ out = c(p in)` | — | proposed TV-1 (design P4) | re-proved; `proven`; see register | unavailable; `open`
 | `closure`, `c-resp`, `roundtrip≈`, `canonical-gate-valid` (KyqCodec) | `c v` is in the Canonical accept set, given NormIdem, RoundTrip and DomClosed; a canonical gate is validity-sound | — | proposed JCS-10, accept-set half only; proposed JCS-11 (definition) | route unset; `open` | unavailable; `open`
 | `ref-nonmalleable`, `ref-complete`, `gate-closure` (KyqCodec.RefCheck) | the reference check is a canonical gate: `check (c v) ≡ true` derived from NormIdem, RoundTrip, DomClosed | — | proposed JCS-10, gate level, reference check only; proposed JCS-11 | route unset; `open` | unavailable; `open`
 | `free-≈-trivial`, `roundtrip-upto`, `upto-lossless`, `sem-roundtrip` (KyqCodec) | ≈ must not be free; declared losses only set the grade; under NormSeparates the round trip holds up to the independent `sem` | X-1..X-3 (abstract shape only) | S1.c; verify-logic L2 | route unset; `open` | unavailable; `open`
 | `roundtrip-compose`, `covered-compose`, `faithful-compose` (KyqCodec) | Faithful≈ composes, under Chain, BackCong, FwdCong and ImgChain | — | FID-1, Faithful≈ part only (grade composition open) | route unset; `open` | unavailable; `open`
 | `model-normidem`, `model-roundtrip`, `model-nonmalleable`, `model-complete`, `model-tv` (KyqModel) | the codec hypotheses are satisfiable, in a degenerate witness (total parser, Dom = ⊤) | — | non-vacuity | route unset; `open` | unavailable; `open`
 | `loose-validity`, `loose-not-nonmalleable`, `covered-not-enough`, `validity-not-tv-sound` (KyqModel) | F-2: validity ⇏ non-malleability; RoundTrip × Covered ⇏ Faithful; tv-sound needs NonMalleable | — | proposed JCS-11 (why it is separate); S1.b | route unset; `open` | unavailable; `open`
-| `one-arg-not-tv` (KyqModel) | a one-argument check does not give TV | — | proposed TV-1 (L1) | re-proved; `proven`; BRIDGE-PENDING | unavailable; `open`
+| `one-arg-not-tv` (KyqModel) | a one-argument check does not give TV | — | proposed TV-1 (L1) | re-proved; `proven`; see register | unavailable; `open`
 | `model-separates`, `coarse-gate`, `coarse-rt`, `coarse-idem`, `coarse-norm-faithful`, `coarse-not-separating`, `drop-not-faithful` (KyqModel) | a constant `norm` meets every codec law and makes a document-dropping converter Faithful≈; NormSeparates `_~_` rules it out | — | S1.c; verify-logic L2(c) | route unset; `open` | unavailable; `open`
 | `wrap-roundtrip`, `wrap-covered-image`, `wrap-not-covered`, `covered-vacuous` (KyqModel) | Covered≈ fails for an embedding at img = ⊤, holds at the image of fwd, is vacuous at ⊥ | — | Faithful≈ (Covered≈) | route unset; `open` | unavailable; `open`
 | `hole-breaks-rt`, `r3-rt`, `r3-excludes-hole`, `r3-maximal`, `toy-old-not-closed`, `toy-r3-closed` (KyqProfile) | the large-float hole is a profile RoundTrip failure; R3 restores it and is the largest closed domain | JCS-2 (profile model only) | proposed JCS-10; ruling R3 | route unset; `open` | unavailable; `open`
@@ -172,11 +183,500 @@ no route; here there is no pinned exporter at all. Transport is the default
 the default arm could not be run. The transport attempt is *owed*, and the
 re-proved leg stays until a pinned exporter is available.
 
-Correspondence state: *BRIDGE-PENDING*. The statement comparison with Agda is
-written down in `verification/proofs/agda/README.adoc` ("Statement
-correspondence"), and the differences it found are listed there. It was
-drafted by an agent and has not been reviewed (doctrine 4), so the leg does
-not count towards a grade. The runner's PASS line says so.
+Correspondence state: per theorem in the "Correspondence register" below,
+with its census. The receipt `verification/receipts/kyq-spine_praxis.deed`
+carries the same state; the runner's PASS line does not decide it. Until a
+signer that D19 admits signs a row, its leg stays `BRIDGE-PENDING` and
+counts towards no grade.
+
+==== Statement correspondence (§2.2), P4
+
+*Rule (owner ruling D19, 2026-12-25).* As relayed: "a fresh agent session
+that did not draft the comparison checks each statement and signs
+RECONCILED". The ruling names no other signer. Whether the owner may sign
+as well is a proposal for the owner (ULTRAPLAN §12.5), not part of D19.
+Source: the owner answered the session selector on 2026-12-25, in Claude Code session `01J4QvDfz1YU7QHUKxFJhUN6`.
+The drafting session is `01J4QvDfz1YU7QHUKxFJhUN6`
+(commit `e174f8c`, PR #29, which wrote both `KyqSpine.v` and the first
+comparison, kept as history in `verification/proofs/agda/README.adoc`,
+"Statement correspondence").
+
+*What the gate checks, and what it cannot.* `scripts/grade-receipt.sh`
+refuses a register row whose signer cell names the drafting session, and a
+`RECONCILED` row whose signer cell is not of the form session `ID`,
+YYYY-MM-DD. It also refuses a register census line that differs from the
+rows. These are checks of the cell text, not of identity: the gate cannot
+tell who wrote a cell, and any session, the drafting one included, could
+type another id there. Who signed is established only by the review of the
+signing commit. The gate does not bind it yet: `main` takes squash merges,
+and its commits show signature status `E` because no allowed-signers file
+is configured, so neither a trailer nor a signature identifies a session
+today (ULTRAPLAN §12.5).
+
+*Who reviewed, and why this is not yet a signature.* On 2026-12-25 each of
+the 15 statements was compared twice, by two reviewer subagents per group
+(labels `reconcile-g0-r0`, `reconcile-g0-r1` for KyqOrder and KyqValue;
+`reconcile-g1-r0`, `reconcile-g1-r1` for KyqUnique and KyqRecursive;
+`reconcile-g2-r0`, `reconcile-g2-r1` for KyqCodec and KyqModel). Each
+started from a fresh context, wrote its verdicts before reading the draft,
+and read no other reviewer's work. All six ran under the drafting session's
+id `01J4QvDfz1YU7QHUKxFJhUN6`, so none can show it is "a fresh agent session
+that did not draft the comparison", and each said so in its own report.
+Their verdicts are a pre-review. For every one of the 15, both reviewers
+judged that the statements correspond, with correspondences that agree;
+that is recorded below as evidence for the signer, not as the signature.
+Two later adversarial reviews (2026-12-25, also under the drafting
+session's id) re-read all 15 records and refuted none.
+
+*What a D19 signer does.*
+
+. Check each record below against the Agda and Rocq sources at the
+  revisions given.
+. In the register, write the signer as the word session, the session id in
+  backquotes and the date (for example: session `0123ABCdef`, 2026-12-26),
+  and set the state to `RECONCILED`; or leave `BRIDGE-PENDING` and write the
+  gap into the record.
+. Set the register census line to the new counts.
+. Add the same ids to `ROCQ_RECONCILED` in `scripts/grade-receipt.sh`, then
+  run `bash scripts/grade-receipt.sh --write` and `--check`.
+. Update the prose that states the grade, from the reader's output: "State
+  in one paragraph", the "Grade census" line, the first sentence of
+  "Claims", and the `PWG-2i` item under "Proof Witness Grades".
+. Commit with the signing session's own `Claude-Session` reference. The
+  reviewer of that pull request checks that it names the session written in
+  the register, because the gate cannot.
+
+The reader then derives `PWG-2i` for exactly the signed ids, because the
+Rocq leg already has a current receipt (see "Proof Witness Grades"). A
+signature is a proposal until CI `--check` and a review accept it (§8.5.1).
+
+===== Correspondence register
+
+This table, with the register census line under it, is the legs record that
+`receipt_recorded_legs` reads.
+
+[cols="2,2,4,2,2",options="header"]
+|===
+| Agda theorem | Rocq theorem | Pre-review (not a D19 signature) | D19 signer | §2.2 state
+
+| `leq-total` | `leq_total` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `leq-antisym` | `leq_antisym` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `leq-trans` | `leq_trans` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `canon-nf` | `canon_nf` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `nf-fixed` | `nf_fixed` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `canon-idem` | `canon_idem` | both agree (`reconcile-g0-r0`, `reconcile-g0-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `sorted-unique` | `sorted_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `isort-unique` | `isort_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `no-unique-without-distinct` | `no_unique_without_distinct` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `canon-resp` | `canon_resp` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `nf-unique` | `nf_unique` | both agree (`reconcile-g1-r0`, `reconcile-g1-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `tv-sound` | `tv_sound` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `tv-complete` | `tv_complete` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `tv-iff` | `tv_iff` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+| `one-arg-not-tv` | `one_arg_not_tv` | both agree (`reconcile-g2-r0`, `reconcile-g2-r1`), 2026-12-25 | owed | BRIDGE-PENDING
+|===
+
+Register census: `RECONCILED` 0 of 15; `BRIDGE-PENDING` 15 of 15.
+
+Pre-reviewed with both reviewers agreeing: 15 of 15; `COUNTEREXAMPLE`: 0 of
+15.
+
+===== Fields common to all 15 records
+
+* *(c) Type and universe discipline.* Agda: `--safe --without-K
+  --cubical-compatible --no-libraries`; propositions are types in `Set`
+  (`Set₀`); `_≡_` is the local `BUILTIN EQUALITY` type; `Σ`, `×`, `⊎`, `⊥`,
+  `⊤`, `Bool`, `ℕ`, `List`, `Maybe` come from `KyqPrelude`. Rocq: propositions
+  in `Prop`; `eq`, `exists`, `/\`, `<->`, `~`; carriers in `Type` (the section
+  variable `Num : Type@{KyqSpine.1}`, so the Rocq statements quantify over at
+  least every `Set`-sized `Num`).
+* *(d) Source revisions.* Agda: `a06ff204b31705cec1e87237f7d9a7a716d84674`;
+  `verification/proofs/agda/` has no change from there to `a33f2fe`. Rocq:
+  `a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5`, `KyqSpine.v` file sha256
+  `7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659` (git
+  blob `f22e58e5b266417aa54b57fc1451d75a0349796d`; last changed in
+  `e174f8c`). Known and left: its header comment still points to
+  `../agda/README.adoc` for the correspondence, which is now recorded here;
+  correcting it changes the Rocq input and needs a new Rocq run row.
+* *(e) Versions.* Agda 2.7.0.1 (Guix, `verification/proofs/channels.scm`),
+  `--no-libraries`. coqc and coqchk 8.18.0 (Guix), with the Coq standard
+  library only (List, Permutation, Bool, Arith, Lia).
+* *(f) Invocation and observed result.* Agda:
+  https://github.com/metadatastician/kyq/actions/runs/45261060651[run
+  45261060651] (ledger row 1), `agda --safe --without-K --cubical-compatible
+  --no-libraries All.agda`: exit 0, no warnings. Rocq:
+  https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862[run
+  51488170558, job 159117057862] (push to `main` at `a33f2fe`, 2026-12-24):
+  "coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the
+  global context", "coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>",
+  "controls refused: 2/2" and "PASS: Rocq leg (re-proved, BRIDGE-PENDING: not
+  counted towards a grade)" (job log line 5626), with no DEVIATION line.
+* *(g) Route.* `re-proved`. Reason: no pinned Agda→Rocq exporter exists, and
+  the P5 transport probe has not been run.
+* *Common residuals.* The base types and connectives correspond by reading
+  (`ℕ`/`nat`, `Bool`/`bool`, `List`/`list`, `Maybe`/`option`, `×`/`/\` or
+  `prod`, `Σ`/`exists`, `⊎`/`\/`, `¬`/`~`, `_≡_`/`eq`). Agda's proof-relevant
+  `Set` propositions are read as Rocq `Prop` propositions: only inhabitation
+  is compared. `Num` (and Rocq's sort payload `A`) is a parameter on both
+  sides, never an axiom. No axiom on either side: every `Print Assumptions`
+  says "Closed under the global context", `coqchk -o` reports `Axioms:
+  <none>`, and the Agda cone has 0 development postulates.
+* *Scratch evidence the reviewers produced.* Rocq files that transcribe the
+  Agda definitions by hand and prove them equal or equivalent to the
+  `KyqSpine.v` definitions, then re-derive the Agda-shaped statements; and
+  Agda probes that typecheck the Rocq-shaped statements against the Agda
+  theorems. They live outside the repository, earn no receipt, and were
+  compiled with the Ubuntu coqc 8.18.0 and Agda 2.6.3 (deviations of the DEV-2
+  and DEV-1 kind). On 2026-12-25 the author of this change, itself a subagent of the drafting
+  session, re-ran each once: every Rocq file
+  cited below compiles with `coqc -R . KyqProofs`, contains no `Axiom`,
+  `Parameter`, `Hypothesis` or `Admitted`, and its `Print Assumptions` are
+  closed; each Agda probe passes `agda --no-libraries` under `--safe`. Their
+  hand transcription of the Agda definitions is a residual by reading in
+  every record. Promoting them into the repository as a checked bridge
+  (§2.2) would change the Rocq input set and needs a new run row.
+
+===== Per-theorem records
+
+Each record gives (a) the Agda proposition, (b) the Rocq proposition as
+`Check` prints it after the sections close, (h) the justification, (i) the
+residual assumptions beyond the common ones, (j) the pre-review verdict and (k) where the
+signer is recorded. Fields (c) to (g) are above.
+
+*1. `leq-total` (`KyqOrder.agda:75`) / `leq_total` (`KyqSpine.v:38`).*
+
+* (a) `leq-total : ∀ x y → leq x y ≡ false → leq y x ≡ true`, with
+  `x y : Key = List Unit16 = List ℕ`; `leq [] _ = true`;
+  `leq (_ ∷ _) [] = false`; `leq (a ∷ as) (b ∷ bs) = leqStep (cmpN a b) as bs`,
+  `leqStep lt = true`, `leqStep gt = false`, `leqStep eq as bs = leq as bs`.
+  Module `KyqOrder` has no parameter.
+* (b) `leq_total : forall x y : key, leq x y = false -> leq y x = true`;
+  `key := list nat`; `leq (a :: x') (b :: y') = if Nat.ltb a b then true
+  else if Nat.eqb a b then leq x' y' else false`. No `Num` binder.
+* (h) Same binders in the same order, same hypothesis, same conclusion. The
+  two `leq` are equal pointwise, proved, not only read: `leqA_leq`
+  (`reconcile-g0-r0/rocq/Bridge.v`) and `leq_agrees`
+  (`reconcile-g0-r1/rocq/Bridge.v`) prove a hand transcription of Agda's
+  `cmpN`/`leqStep`/`leq` equal to Rocq's `leq`; `leq_total_A` re-derives the
+  Agda-shaped statement. Both orders put a proper prefix first, the RFC 8785
+  §3.2.3 order on code units modelled as unbounded naturals on both sides.
+* (i) The transcription of `cmpN`/`leqStep`/`leq` is faithful by reading.
+  Code units are unbounded on both sides (no 16-bit bound).
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*2. `leq-antisym` (`KyqOrder.agda:101`) / `leq_antisym` (`KyqSpine.v:49`).*
+
+* (a) `leq-antisym : ∀ x y → leq x y ≡ true → leq y x ≡ true → x ≡ y`, over
+  `Key = List ℕ`, `leq` as in 1.
+* (b) `leq_antisym : forall x y : key, leq x y = true -> leq y x = true -> x = y`.
+* (h) Same binders, same two hypotheses in the same order, conclusion is
+  equality of keys. `leq` identified as in 1; `leq_antisym_A` re-derives the
+  Agda-shaped statement.
+* (i) As in 1. Key equality is the inductive identity type on both sides; no
+  decidable-equality axiom is used (`Nat.eqb_eq` is a library lemma).
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*3. `leq-trans` (`KyqOrder.agda:123`) / `leq_trans` (`KyqSpine.v:65`).*
+
+* (a) `leq-trans : ∀ x y z → leq x y ≡ true → leq y z ≡ true → leq x z ≡ true`.
+* (b) `leq_trans : forall x y z : key, leq x y = true -> leq y z = true -> leq x z = true`.
+* (h) Same three binders, same hypotheses and conclusion; `leq` as in 1;
+  `leq_trans_A` re-derives the Agda-shaped statement.
+* (i) As in 1.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*4. `canon-nf` (`KyqValue.agda:142`) / `canon_nf` (`KyqSpine.v:298`).*
+
+* (a) In `module KyqValue (Num : Set)`: `canon-nf : ∀ v → NF (canon v)`.
+  `Value = null | bool Bool | num Num | str (List Unit16) | arr (List Value)
+  | obj (List (Key × Value))`; `canon` fixes scalars,
+  `canon (arr vs) = arr (canonL vs)`,
+  `canon (obj ms) = obj (isort (canonO ms))` with
+  `canonO` mapping `(k , v) ↦ (k , canon v)`; `insert m (n ∷ ns)` is
+  `m ∷ n ∷ ns` when `leq (fst m) (fst n)` and `n ∷ insert m ns` otherwise;
+  `NF : Value → Set` is recursive: `⊤` on scalars, `NFL vs` on arrays,
+  `NFO ms × Sorted ms` on objects.
+* (b) `canon_nf : forall (Num : Type) (v : value Num), NF Num (canon Num v)`,
+  with `value` of the same six constructors, `canon (VArr vs) = VArr (map
+  canon vs)`, `canon (VObj ms) = VObj (isort (map (fun '(k, w) => (k, canon
+  w)) ms))`, `insert`/`isort`/`sorted` from Section `Sort` at `value Num`,
+  and `NF` inductive (`NF_arr : Forall NF vs -> …`, `NF_obj : Forall (NF ∘
+  snd) ms -> sorted ms -> …`). The only section variable is `Num`.
+* (h) Constructors map one to one; `canonL`/`canonO` ↦ `map canon`/`map
+  canonM`; `insert`, `isort`, `Sorted` match clause for clause. `NF`
+  (recursive, `Set`) against `NF` (inductive, `Prop`): proved equivalent,
+  `NFA_iff` (`reconcile-g0-r0`) and `NF_agrees` (`reconcile-g0-r1`).
+  `canon`: proved equal to a transcription, `canonA_eq` (`reconcile-g0-r0`);
+  read clause by clause by `reconcile-g0-r1`. `canon_nf_A` re-derives the
+  Agda-shaped statement. `Num : Set` against `Num : Type`: the Rocq statement
+  is the more general one, and the Agda statement is its instance.
+* (i) The transcription of `insert`, `isort`, `canon`/`canonL`/`canonO`,
+  `Sorted` and `NF`/`NFL`/`NFO` is faithful by reading. The instantiation
+  at a `Set`-sized `Num` is by reading.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*5. `nf-fixed` (`KyqValue.agda:162`) / `nf_fixed` (`KyqSpine.v:322`).*
+
+* (a) In `KyqValue (Num : Set)`: `nf-fixed : ∀ v → NF v → canon v ≡ v`.
+* (b) `nf_fixed : forall (Num : Type) (v : value Num), NF Num v -> canon Num v = v`.
+* (h) Same binders (`Num`, `v`, then the `NF` hypothesis). The hypothesis is
+  identified by `NFA_iff`/`NF_agrees` (both directions, so neither side's
+  hypothesis is stronger), `canon` as in 4; `nf_fixed_A` re-derives the
+  Agda-shaped statement.
+* (i) As in 4.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*6. `canon-idem` (`KyqValue.agda:184`) / `canon_idem` (`KyqSpine.v:332`).*
+
+* (a) In `KyqValue (Num : Set)`: `canon-idem : ∀ v → canon (canon v) ≡ canon v`.
+* (b) `canon_idem : forall (Num : Type) (v : value Num), canon Num (canon Num v) = canon Num v`.
+* (h) No hypothesis; the statement uses only `canon` and equality on values.
+  `canon` as in 4; `canon_idem_A` re-derives the Agda-shaped statement. Both
+  proofs are `nf-fixed (canon v) (canon-nf v)`.
+* (i) The transcription of `canon` and its helpers is faithful by reading.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*7. `sorted-unique` (`KyqUnique.agda:89`) / `sorted_unique` (`KyqSpine.v:161`).*
+
+* (a) In `module KyqUnique (Num : Set)`: `sorted-unique : ∀ s1 s2 → Sorted s1
+  → Sorted s2 → DistinctKeys s1 → DistinctKeys s2 → SameEl s1 s2 → s1 ≡ s2`,
+  `s1 s2 : List Member`, `Member = Key × Value`. `z ∈ (x ∷ xs) = (z ≡ x) ⊎
+  (z ∈ xs)`; `SameEl xs ys = (∀ z → z ∈ xs → z ∈ ys) × (∀ z → z ∈ ys → z ∈
+  xs)`; `DistinctKeys (m ∷ ms) = (∀ n → n ∈ ms → fst n ≡ fst m → ⊥) ×
+  DistinctKeys ms`.
+* (b) In Section `Sort` (`Variable A : Type`): `sorted_unique : forall (A :
+  Type) (s1 s2 : list (key * A)), sorted A s1 -> sorted A s2 -> NoDup (map
+  fst s1) -> NoDup (map fst s2) -> (forall z, In z s1 <-> In z s2) -> s1 =
+  s2`. No `Num` binder; no section hypothesis.
+* (h) Same hypotheses in the same order. `Sorted` ↦ `sorted`, `_∈_` ↦ `In`,
+  `SameEl` ↦ pointwise `<->`, `DistinctKeys` ↦ `NoDup (map fst _)`: each
+  proved equal or equivalent to a transcription (`SortedA_sorted`, `memA_In`,
+  `SameElA_iff`/`SameEl_iff`, `DK_NoDup`, in `reconcile-g1-r0/rocq/Bridge.v`
+  and `reconcile-g1-r1/rocq/B2.v`). The Rocq theorem is generic in the
+  payload `A`; at `A := value Num` it is the Agda statement, re-derived as
+  `sorted_unique_value` in both files.
+* (i) The transcription is faithful by reading. The instantiation at
+  `A := value Num` is in scratch files only, not in `KyqSpine.v`.
+  Correction to the draft: `SameEl` is a product of two Π-types, not
+  "Σ-valued".
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*8. `isort-unique` (`KyqUnique.agda:115`) / `isort_unique` (`KyqSpine.v:190`).*
+
+* (a) `isort-unique : ∀ xs ys → SameEl xs ys → DistinctKeys xs →
+  DistinctKeys ys → isort xs ≡ isort ys`, over `List Member`.
+* (b) `isort_unique : forall (A : Type) (xs ys : list (key * A)), (forall z,
+  In z xs <-> In z ys) -> NoDup (map fst xs) -> NoDup (map fst ys) -> isort
+  A xs = isort A ys`.
+* (h) Same hypotheses in the same order. `insert`/`isort` proved equal to
+  transcriptions (`insertA_insert`, `isortA_isort`, both files); the others
+  as in 7; `isort_unique_value` re-derives the Agda statement at
+  `A := value Num`.
+* (i) As in 7.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*9. `no-unique-without-distinct` (`KyqUnique.agda:148`) /
+`no_unique_without_distinct` (`KyqSpine.v:210`).*
+
+* (a) `no-unique-without-distinct : ¬ (∀ xs ys → SameEl xs ys → isort xs ≡
+  isort ys)`, over `List Member` for every `Num : Set`; witness
+  `(k₀ , bool true) ∷ (k₀ , bool false) ∷ []` and its swap, `k₀ = zero ∷ []`.
+* (b) `no_unique_without_distinct : forall (A : Type) (a b : A), a <> b ->
+  ~ (forall xs ys : list (key * A), (forall z, In z xs <-> In z ys) -> isort
+  A xs = isort A ys)`; witness `[([0], a); ([0], b)]` and its swap.
+* (h) *Not an identical statement.* Rocq generalises over any payload with
+  two distinct elements and so carries the extra hypotheses `a b : A` and
+  `a <> b`. The Agda statement is the instance `A := value Num`,
+  `a := VBool true`, `b := VBool false`, with `VBool true <> VBool false`
+  closed by `discriminate` for every `Num`. The witness is the same under the
+  instance. Both reviewers kernel-checked the instance in scratch
+  (`no_unique_without_distinct_agda`, `reconcile-g1-r0`;
+  `no_unique_without_distinct_value`, `reconcile-g1-r1`). Both judged a
+  strictly more general Rocq statement plus a closed instantiation step a
+  justified §2.2 correspondence.
+* (i) The instantiation step, including `VBool true <> VBool false`, is not
+  in `KyqSpine.v`. A stricter reading of §2 "the statement must match" would
+  ask for the instantiated corollary in the Rocq leg itself; adding it
+  changes `KyqSpine.v` and needs a new Rocq run row. The signer decides which
+  reading holds.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*10. `canon-resp` (`KyqRecursive.agda:127`) / `canon_resp` (`KyqSpine.v:435`).*
+
+* (a) In `module KyqRecursive (Num : Set)`: `canon-resp : ∀ v w → WF v → WF w
+  → v ~ w → canon v ≡ canon w`. `_~_` by recursion: `null ~ null = ⊤`;
+  `bool a ~ bool b = a ≡ b` (likewise `num`, `str`); `arr vs ~ arr ws = vs ~L
+  ws` (pointwise, same length); `obj ms ~ obj ns = AllIn ms ns × AllIn ns ms`
+  with `Match k v ((j , w) ∷ ns) = ((k ≡ j) × (v ~ w)) ⊎ Match k v ns`;
+  different constructors give `⊥`. `WF (obj ms) = DistinctKeys ms × WFO ms`,
+  `WF (arr vs) = WFL vs`, `⊤` on scalars.
+* (b) `canon_resp : forall (Num : Type) (v w : value Num), WF Num v -> WF Num
+  w -> sim Num v w -> canon Num v = canon Num w`. `sim` inductive
+  (`sim_bool b : sim (VBool b) (VBool b)`, `sim_arr` by `Forall2 sim`,
+  `sim_obj` by `Forall (m ↦ Exists (n ↦ fst m = fst n /\ sim (snd m) (snd
+  n)) ns) ms` and the converse with `sim (snd n) (snd m)`); `WF` inductive
+  (`WF_obj` needs `NoDup (map fst ms)` and `Forall (WF ∘ snd) ms`). The only
+  section variable is `Num`; Section `VInd`'s hypotheses are discharged into
+  `value_ind'`.
+* (h) Same hypotheses in the same order. `canon` as in 4 (`canonA_canon`,
+  `reconcile-g1-r0`). `WF` proved equivalent (`WFA_WF`, both reviewers).
+  `_~_` against `sim`: `reconcile-g1-r1` read it clause by clause
+  (`sim (VBool a) (VBool b) <-> a = b` by inversion; `AllIn` ↦ `Forall` of
+  `Exists`, same orientation in both conjuncts) and did not mechanise it.
+  `reconcile-g1-r0` mechanised it: `sim_F` shows `sim` satisfies the one-step
+  equations `F` transcribed from the `_~_`, `_~L_`, `AllIn` and `Match`
+  clauses, `F_unique` shows two relations satisfying them agree on every
+  value, and `canon_resp_agda` re-derives the statement for any relation
+  satisfying `F`, which Agda's `_~_` does by its defining clauses.
+* (i) That Agda's `_~_` satisfies the transcribed equations `F` is by
+  reading of its clauses. `reconcile-g1-r1` records the whole of `~ ⇔ sim`
+  as by reading only; the stronger mechanised reading rests on
+  `reconcile-g1-r0`'s scratch file, recompiled once more on 2026-12-25.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*11. `nf-unique` (`KyqRecursive.agda:193`) / `nf_unique` (`KyqSpine.v:439`).*
+
+* (a) `nf-unique : ∀ v w → WF v → WF w → NF v → NF w → v ~ w → v ≡ w`.
+* (b) `nf_unique : forall (Num : Type) (v w : value Num), WF Num v -> WF Num w
+  -> NF Num v -> NF Num w -> sim Num v w -> v = w`.
+* (h) Same five hypotheses in the same order. `NF` as in 4 (`NFA_NF`, both
+  reviewers), `WF` and `_~_` as in 10; `nf_unique_agda` (`reconcile-g1-r0`)
+  and `nf_unique_wfa` (`reconcile-g1-r1`) re-derive the statement.
+* (i) As in 10.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*12. `tv-sound` (`KyqCodec.agda:205`, `Laws`) / `tv_sound` (`KyqSpine.v:469`, Section `TV`).*
+
+* (a) In `module Laws (F : Format)`, where `Format` has `Bytes V : Set`,
+  `p : Bytes → Maybe V`, `print : V → Bytes`, `norm : V → V`,
+  `Dom : V → Set`: `tv-sound : (check : Bytes → Bool) → NonMalleable check →
+  ∀ i o vi → p i ≡ just vi → Dom vi → check o ≡ true → (Σ V (λ vo → (p o ≡
+  just vo) × (vo ≈ vi))) → o ≡ c vi`, with `v ≈ w = norm v ≡ norm w`,
+  `c v = print (norm v)`, `NonMalleable check = ∀ b → check b ≡ true → Σ V
+  (λ v → (p b ≡ just v) × Dom v × (b ≡ c v))`.
+* (b) `tv_sound : forall (Bytes V : Type) (p : Bytes -> option V) (print : V
+  -> Bytes) (norm : V -> V) (Dom : V -> Prop) (check : Bytes -> bool),
+  NonMalleable … check -> forall (i o : Bytes) (vi : V), p i = Some vi -> Dom
+  vi -> check o = true -> (exists vo, p o = Some vo /\ equiv V norm vo vi) ->
+  o = c … vi`, `equiv v w := norm v = norm w`. Section `TV` declares only
+  variables.
+* (h) The `Format` fields map to the section variables in the same order;
+  Agda's explicit `check` comes after them, as Rocq's last section variable
+  does. Quantifier and hypothesis order identical; `≈` ↦ `equiv` in the same
+  orientation (`vo` then `vi`). `reconcile-g2-r0`'s probe
+  (`agda/ProbeTV.agda`) typechecks the Rocq shape against `tv-sound`. Its
+  negative control `ProbeTVNeg.agda` is refused first at `TVr` ("v != v'"),
+  so it did not isolate the flipped `tv-sound` statement. An isolated pair,
+  run on 2026-12-25 against the repository's `KyqCodec.agda` (Agda 2.6.3,
+  scratch, a deviation of the DEV-1 kind, no receipt): `ProbeSoundPos.agda`,
+  with `≈` spelt out as `norm vo ≡ norm vi`, passes; `ProbeSoundNeg.agda`,
+  the same with `norm vi ≡ norm vo`, is refused with "vi != vo of type V
+  when checking that the expression tv-sound check has type TVSoundR
+  check".
+* (i) `Σ` in hypothesis position is read as `exists`, so the Rocq hypothesis
+  is no stronger. `Dom : V → Set` is read as `V → Prop`; a `Set`-valued `Dom`
+  transfers through `fun v => inhabited (D v)`. Not machine-checked across
+  provers. The probes take `NonMalleable` from Agda's own `Laws`, not
+  from a transcription of Rocq's, so that definition corresponds by reading
+  only (both are quoted in (a) and (b)).
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*13. `tv-complete` (`KyqCodec.agda:214`) / `tv_complete` (`KyqSpine.v:479`).*
+
+* (a) `tv-complete : (check : Bytes → Bool) → NormIdem → RoundTrip → Complete
+  check → ∀ i vi → p i ≡ just vi → Dom vi → TV check i (c vi)`, with
+  `TV check i o = InDom i × (check o ≡ true) × (o ≈ᵇ i)`, `InDom b = Σ V (λ v
+  → (p b ≡ just v) × Dom v)`, `b ≈ᵇ b' = Σ V (λ v → Σ V (λ v' →
+  (p b ≡ just v) × (p b' ≡ just v') × (v ≈ v')))`, `NormIdem = ∀ v → norm (norm v) ≡ norm
+  v`, `RoundTrip = ∀ v → Dom v → p (c v) ≡ just (norm v)`, `Complete check =
+  ∀ v → Dom v → check (c v) ≡ true`.
+* (b) `tv_complete : forall Bytes V p print norm (Dom : V -> Prop) (check :
+  Bytes -> bool), NormIdem V norm -> RoundTrip … -> Complete … check ->
+  forall (i : Bytes) (vi : V), p i = Some vi -> Dom vi -> TV … check i (c …
+  vi)`, `TV i o := (exists vi, p i = Some vi /\ Dom vi) /\ check o = true /\
+  exists vo vi, p o = Some vo /\ p i = Some vi /\ equiv vo vi`.
+* (h) Same hypotheses in the same order; `NonMalleable` is absent on both
+  sides. `TV` matches component by component, output value first in `≈ᵇ` on
+  both sides. `ProbeTV.agda` proves `TV ⇔ TVr` by `(λ x → x) , (λ x → x)`
+  for a literal transcription `TVr` of Rocq's `TV`, and typechecks the Rocq
+  shape against `tv-complete`.
+* (i) Here `Σ` is in the conclusion. Rocq proves the `Prop` truncation of
+  Agda's `Set`-valued `TV`: it does not recheck that the Agda inhabitant
+  carries the witnesses (`vi`, `norm vi`). The Dom reading as in 12. The
+  probes take `NormIdem`, `RoundTrip` and `Complete` from Agda's own
+  `Laws`, not from transcriptions of Rocq's, so those three definitions
+  correspond by reading only (both sides are quoted in (a) and (b)).
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*14. `tv-iff` (`KyqCodec.agda:219`) / `tv_iff` (`KyqSpine.v:486`).*
+
+* (a) `tv-iff : (check : Bytes → Bool) → NormIdem → RoundTrip → CanonicalGate
+  check → ∀ i o → TV check i o ⇔ Σ V (λ vi → (p i ≡ just vi) × Dom vi × (o ≡
+  c vi))`, `CanonicalGate check = NonMalleable check × Complete check`,
+  `A ⇔ B = (A → B) × (B → A)`.
+* (b) `tv_iff : forall Bytes V p print norm (Dom : V -> Prop) (check : Bytes
+  -> bool), NormIdem V norm -> RoundTrip … -> NonMalleable … check ->
+  Complete … check -> forall i o : Bytes, TV … check i o <-> exists vi, p i =
+  Some vi /\ Dom vi /\ o = c … vi`.
+* (h) Agda's single pair `CanonicalGate check = (nm , cp)` is Rocq's two
+  curried hypotheses `NonMalleable` then `Complete`, in the pair's order.
+  The currying was checked in Agda in both directions (`iff-r` and
+  `iff-back` in `reconcile-g2-r0/agda/ProbeTV.agda`; `tv-iff-curried` in
+  `reconcile-g2-r1/agda/Probe.agda`). `⇔` ↦ `<->`; the right side matches
+  component by component.
+* (i) `Σ`/`⇔` in `Set` are read as `exists`/`<->` in `Prop` on both sides
+  of the equivalence; the currying is checked in Agda only. Dom as in 12.
+  `NonMalleable`, `NormIdem`, `RoundTrip` and `Complete` correspond by
+  reading only, as in 12 and 13.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*15. `one-arg-not-tv` (`KyqModel.agda:176`) / `one_arg_not_tv` (`KyqSpine.v:500`).*
+
+* (a) In `module KyqModel (Num : Set)`, with `open Laws model`, `model =
+  record { Bytes = Value ; V = Value ; p = just ; print = λ v → v ; norm =
+  canon ; Dom = λ _ → ⊤ }` and `checkNF = isNF`: `one-arg-not-tv : ¬ (∀ i o
+  → checkNF o ≡ true → o ≡ c i)`. Witness `i = obj ((zero ∷ [] , null) ∷
+  [])`, `o = null`.
+* (b) `one_arg_not_tv : forall Num : Type, ~ (forall (i o : value Num), NF
+  Num o -> o = canon Num i)`. Witness `i = VObj [([0], VNull)]`, `o = VNull`.
+* (h) *Different antecedents, bridged.* Agda's is the decidable
+  `isNF o ≡ true`, Rocq's the inductive `NF o`; Agda's conclusion uses the
+  model's `c`, Rocq's `canon`. In Agda, `c i` reduces to `canon i`
+  (`c-is-canon i = refl`), and `isNF-sound`/`isNF-complete` (KyqModel) give
+  `isNF o ≡ true ⇔ NF o`. Both reviewers checked in Agda that the two
+  negations are equivalent once those are used (`to-r`/`from-r` in
+  `reconcile-g2-r0/agda/ProbeOneArg.agda`, whose negative control without
+  `isNF-sound` is refused; `bridge` and `one-arg-not-tv-NF` in
+  `reconcile-g2-r1/agda/Probe.agda`). What remains is Agda `NF`/`canon`
+  against Rocq `NF`/`canon`, as in 4. Same quantifier order, same witness
+  (the key `"\u0000"`).
+* (i) Agda `NF`/`canon` against Rocq `NF`/`canon` by reading here (the
+  mechanised equivalences of 4 are in another scratch file). Rocq has no
+  `isNF` and no model `Format`: the Rocq leg rechecks the `NF` form of the
+  statement, and the `checkNF` form follows from it only through the
+  Agda-side bridge.
+* (j) Pre-review: both reviewers agree that the statements correspond. The §2.2 state is the register row, not repeated here.
+* (k) D19 signer: the register row.
+
+*Where the reviewers differed* (none changes a verdict). On `canon` (4 to 6),
+one reviewer mechanised it and the other read it; on `~ ⇔ sim` (10, 11),
+likewise. The record keeps the weaker of the two as the residual. One
+reviewer cited the KyqOrder statements at lines 265, 291 and 313; the
+statements are at lines 75, 101 and 123, and the quoted text matches.
 
 === Lean leg
 
@@ -354,8 +854,12 @@ request and push to `main`.
 
 Rungs not yet met, for every theory row:
 
-* `PWG-2i`: needs one counted recheck leg. The Rocq leg is `re-proved` but
-  `BRIDGE-PENDING`, and covers 15 of 93 theorems.
+* `PWG-2i`: needs one counted recheck leg. The Rocq leg is `re-proved`,
+  covers 15 of 93 theorems and has a current receipt, but all 15 legs are
+  `BRIDGE-PENDING`: their comparisons are pre-reviewed and their D19
+  signature is owed (P4). Once a D19 signer signs a subset, the reader
+  derives `PWG-2i` for exactly that subset, with no new run, as long as
+  `KyqSpine.v` is unchanged.
 * `PWG-2ii`: needs the Lean leg as well; it is `unavailable`.
 * `PWG-1`: needs current per-commit receipts for every counted witness.
 
