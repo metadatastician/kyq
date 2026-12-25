@@ -8,8 +8,8 @@ The per-claim record is `docs/status/PROOF-STATUS.adoc`.
 |===
 | Directory | Prover (policy role) | Content
 
-| `agda/` | Agda (theory, source of truth; §2.1 invocation) | The P1 spine. *Provisional* until the theory home is ruled (D13); see `agda/README.adoc`.
-| `rocq/` | Rocq/Coq (theory recheck, `re-proved`, BRIDGE-PENDING) | Canon idempotence, uniqueness (one level and every depth), the two-argument TV theorem, the one-argument countermodel. Transport through Dedukti was not tried (PROOF-STATUS, "Rocq leg").
+| `agda/` | Agda (theory, source of truth; §2.1 invocation) | The P1 spine. D13 (2026-12-25) splits it: the generic part moves to the mathesis theory shelf, the kyq-profile part stays (`docs/architecture/D13-THEORY-SPLIT.adoc`); see `agda/README.adoc`.
+| `rocq/` | Rocq/Coq (theory recheck, `re-proved`; §2.2 state per theorem in the receipt and in PROOF-STATUS, "Rocq leg") | Canon idempotence, uniqueness (one level and every depth), the two-argument TV theorem, the one-argument countermodel. Transport through Dedukti was not tried (PROOF-STATUS, "Rocq leg").
 | (`lean/`, absent) | Lean 4, core only (theory recheck) | No Lean leg: no Lean toolchain could be installed here (PROOF-STATUS, "Lean leg").
 | — | Idris2 (engineering: kyq's interface) | Not started (P2).
 |===
@@ -54,8 +54,10 @@ The pinned provers are `channels.scm` and `manifest.scm` in this directory
 `.github/workflows/proofs.yml` runs the legs in that shell. With another Agda,
 for example 2.6.3, the Agda leg runs only as
 `KYQ_AGDA_VERSION=2.6.3 just proofs-agda`, which prints the deviation
-(PROOF-STATUS, DEV-1). The Rocq leg's PASS line says it is `re-proved` and
-BRIDGE-PENDING, so it does not count towards a grade.
+(PROOF-STATUS, DEV-1). The Rocq leg's PASS line says only that the leg is
+`re-proved` and that the kernel accepted it. Its §2.2 state, and so whether it
+counts towards a grade, comes from the receipt
+`verification/receipts/kyq-spine_praxis.deed`, not from the runner.
 
 What the runner checks besides the provers' verdicts (coverage of every
 source file, a lexing escape-hatch scan, the prover's exact trusted base,

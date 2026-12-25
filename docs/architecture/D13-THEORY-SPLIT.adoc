@@ -1,0 +1,203 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+// SPDX-FileCopyrightText: 2026 Jonathan D.A. Jewell (hyperpolymath)
+= D13: which theorems of the kyq spine are generic theory
+:revdate: 2026-12-25
+
+This file records owner ruling D13 and classifies each of the 93 Agda
+theorems of `verification/proofs/agda/` by it. It moves nothing. The
+per-claim record stays `docs/status/PROOF-STATUS.adoc`, and every grade
+stays derived from the receipt `verification/receipts/kyq-spine_praxis.deed`.
+
+== The ruling (owner, 2026-12-25)
+
+*D13 = split.* The generic theory, that is the canonical-form, Faithful≈ and
+two-argument TV theorems that kyq and kyX both depend on, is to be admitted
+to the mathesis theory shelf under its admission rule
+(`hyperpolymath/mathesis`, `docs/theory/README.adoc`) and graded there. The
+kyq-specific profile part (the I-JSON number profile, the R3 limits, KYAML)
+stays in kyq and imports the generic part at a pinned commit.
+
+Source: the owner answered the session selector on 2026-12-25, in Claude Code session `01J4QvDfz1YU7QHUKxFJhUN6`.
+
+The move itself is later work, not part of recording the ruling.
+
+== The mathesis admission rule, as it applies here
+
+A theorem enters the shelf only when (1) it is theory, true of any
+implementation; (2) no single system owns it; and (3) an estate rule,
+vocabulary or interface depends on it, and the record names that
+dependant. A shelf theorem is proved in Agda and rechecked in Rocq *and*
+Lean.
+
+Dependants cited below:
+
+* *JCS canonical form, order and uniqueness:* estate rule D306
+  (`standards/3-practice/JSON-POLICY.adoc`: every JSON file is I-JSON
+  serialised by JCS).
+* *Faithful≈, declared losses and composition:* the kyX deed
+  (`kyx_chora.deed`, "Mapping-spec-faithful translation: every field
+  preserved by table or recorded as dropped, never invented"). kyX at
+  `e40d951` neither imports nor cites the spine, so this dependence is by
+  statement only; the admission record must say so.
+* *Two-argument TV:* kyq's translation-validation gate (W4) and kyX
+  translation validation.
+
+*Inherited dependants.* Some generic rows name no dependant of their own:
+they are lemmas, witnesses or countermodels of the statements above.
+`c-resp` (row 37) is used by `tv-sound`; `closure` and `gate-closure`
+(rows 36, 42) are used by kyq's `profile-closure` and
+`profile-gate-closure`. The `KyqModel` rows 50 to 70 are non-vacuity
+witnesses and countermodels of the TV and Faithful≈ statements, and the
+table names, for each, the statement whose dependant it inherits. Condition
+3 asks for a named dependant; whether an inherited one meets it is for the
+mathesis admission record to decide. If it does not, these rows are
+BORDERLINE in the same way as `canon-measure`, and the generic census falls
+accordingly; this file does not decide that.
+
+== The cut
+
+The module boundary is already clean, so the cut is by module:
+
+* *generic:* `KyqPrelude`, `KyqOrder`, `KyqValue`, `KyqUnique`,
+  `KyqRecursive`, `KyqCodec` (imports only `KyqPrelude`) and `KyqModel`.
+  None of them imports `KyqMeasure` or `KyqProfile`.
+* *kyq-profile:* `KyqMeasure` and `KyqProfile`, which import only generic
+  modules.
+
+*Census: generic 58 of 93; kyq-profile 35 of 93 (of which BORDERLINE
+7 of 93); KYAML 0 of 93.* The spine has no KYAML theorem, only the
+abstract gate definitions. All 15 theorems the Rocq leg re-proves are on the
+generic side.
+
+BORDERLINE rows are kept in kyq under the primary reading:
+`canon-measure` states a generic fact, but only the R3 budgets depend on it,
+so it fails admission condition 3 until a dependant outside kyq is named;
+the six `toy-*` rows are a second non-vacuity witness for the generic TV,
+built on the profile toy.
+
+*Alternative reading (recorded, not an open choice).* If "I-JSON profile" is read to cover
+the value algebra and the JCS order, rows 1 to 20 stay in kyq; `KyqModel`
+imports `KyqValue` and `KyqRecursive`, so rows 50 to 70 stay too. The split
+is then generic 17 of 93 (`KyqCodec` only) against kyq 76 of 93. The primary
+reading above is the elegant arm (doctrine 15): it is a clean module cut, and
+the theorems it moves hold for any JCS implementation under D306. This file
+records the primary reading; the owner has not ruled between the readings.
+This alternative conflicts with the ruling's own wording, which names the
+canonical-form theorems as generic; it is kept only as a record of the
+other way to read "I-JSON profile", and is not put to the owner as an open
+choice.
+
+[cols="1,3,3,2,5,2",options="header"]
+|===
+| # | Theorem | Agda | Side | Reason | Rocq leg
+
+| 1 | `leq-total` | KyqOrder.agda:75 | generic | JCS member order (RFC 8785 §3.2.3) is total; true of any JCS implementation; D306 depends | Rocq re-proved
+| 2 | `leq-antisym` | KyqOrder.agda:101 | generic | same order, antisymmetry | Rocq re-proved
+| 3 | `leq-trans` | KyqOrder.agda:123 | generic | same order, transitivity | Rocq re-proved
+| 4 | `canon-nf` | KyqValue.agda:142 | generic | canonical form: canon lands in NF | Rocq re-proved
+| 5 | `nf-fixed` | KyqValue.agda:162 | generic | canon fixes NF | Rocq re-proved
+| 6 | `canon-idem` | KyqValue.agda:184 | generic | c∘c = c | Rocq re-proved
+| 7 | `nf-covered` | KyqValue.agda:191 | generic | every NF is a canon image | —
+| 8 | `image-nf` | KyqValue.agda:194 | generic | image of canon = NF | —
+| 9 | `isort-perm` | KyqValue.agda:216 | generic | canon only permutes members | —
+| 10 | `canon-not-id` | KyqValue.agda:221 | generic | canon is a proper retraction | —
+| 11 | `sorted-unique` | KyqUnique.agda:89 | generic | unique sorted representative, one level | Rocq re-proved
+| 12 | `isort-unique` | KyqUnique.agda:115 | generic | same, for isort | Rocq re-proved
+| 13 | `no-unique-without-distinct` | KyqUnique.agda:148 | generic | the I-JSON distinct-names rule is necessary | Rocq re-proved
+| 14 | `canon-resp` | KyqRecursive.agda:127 | generic | recursive JCS-5(a) | Rocq re-proved
+| 15 | `canon-resp-needs-wf` | KyqRecursive.agda:409 | generic | WF is necessary | —
+| 16 | `nf-unique` | KyqRecursive.agda:193 | generic | unique canonical representative | Rocq re-proved
+| 17 | `canon-wf` | KyqRecursive.agda:106 | generic | canon preserves WF | —
+| 18 | `~-canon` | KyqRecursive.agda:363 | generic | v ~ canon v | —
+| 19 | `ker-sound` | KyqRecursive.agda:393 | generic | ker canon ⊆ ~ | —
+| 20 | `ker-canon` | KyqRecursive.agda:398 | generic | ker canon = ~ on WF values | —
+| 21 | `canon-measure` | KyqMeasure.agda:107 | kyq, BORDERLINE | generic statement, but only the R3 budgets depend on it; fails admission condition 3 until a dependant outside kyq is named | —
+| 22 | `canon-depth` | KyqMeasure.agda:170 | kyq | R3 depth budget | —
+| 23 | `canon-nodes` | KyqMeasure.agda:173 | kyq | R3 node budget | —
+| 24 | `canon-bytes` | KyqMeasure.agda:176 | kyq | R3 string-byte budget | —
+| 25 | `verdict-canon` | KyqMeasure.agda:224 | kyq | kyq's typed R3 verdict | —
+| 26 | `within-canon` | KyqMeasure.agda:230 | kyq | R3 budgets closed under canon | —
+| 27 | `depth-scalar` | KyqMeasure.agda:180 | kyq | sanity check against kyq's oracle `conformance/src/budgets.js` | —
+| 28 | `depth-empty` | KyqMeasure.agda:183 | kyq | same | —
+| 29 | `depth-leaf-free` | KyqMeasure.agda:186 | kyq | same | —
+| 30 | `depth-nested` | KyqMeasure.agda:189 | kyq | same | —
+| 31 | `nodes-keys-excluded` | KyqMeasure.agda:192 | kyq | same | —
+| 32 | `bytes-keys-included` | KyqMeasure.agda:195 | kyq | same | —
+| 33 | `tv-sound` | KyqCodec.agda:205 | generic | two-argument TV soundness, abstract Format | Rocq re-proved
+| 34 | `tv-complete` | KyqCodec.agda:214 | generic | TV completeness | Rocq re-proved
+| 35 | `tv-iff` | KyqCodec.agda:219 | generic | TV characterisation | Rocq re-proved
+| 36 | `closure` | KyqCodec.agda:142 | generic | accept-set half of closure | —
+| 37 | `c-resp` | KyqCodec.agda:126 | generic | c is ≈-invariant | —
+| 38 | `roundtrip≈` | KyqCodec.agda:121 | generic | round trip modulo ≈ | —
+| 39 | `canonical-gate-valid` | KyqCodec.agda:192 | generic | a canonical gate is validity-sound | —
+| 40 | `ref-nonmalleable` | KyqCodec.agda:176 | generic | reference check is non-malleable | —
+| 41 | `ref-complete` | KyqCodec.agda:179 | generic | reference check is complete | —
+| 42 | `gate-closure` | KyqCodec.agda:185 | generic | gate-level closure, derived | —
+| 43 | `free-≈-trivial` | KyqCodec.agda:277 | generic | a free ≈ trivialises Faithful≈ | —
+| 44 | `roundtrip-upto` | KyqCodec.agda:298 | generic | declared losses (kyX "recorded as dropped") | —
+| 45 | `upto-lossless` | KyqCodec.agda:306 | generic | no loss gives an exact round trip | —
+| 46 | `sem-roundtrip` | KyqCodec.agda:268 | generic | round trip up to an independent `sem` | —
+| 47 | `roundtrip-compose` | KyqCodec.agda:351 | generic | FID-1 composition (the kyX chain) | —
+| 48 | `covered-compose` | KyqCodec.agda:355 | generic | FID-1 | —
+| 49 | `faithful-compose` | KyqCodec.agda:364 | generic | FID-1 | —
+| 50 | `model-normidem` | KyqModel.agda:122 | generic | non-vacuity of the KyqCodec laws; inherited dependant: TV | —
+| 51 | `model-roundtrip` | KyqModel.agda:125 | generic | same; inherited dependant: TV | —
+| 52 | `model-nonmalleable` | KyqModel.agda:128 | generic | same; inherited dependant: TV | —
+| 53 | `model-complete` | KyqModel.agda:131 | generic | same; inherited dependant: TV | —
+| 54 | `model-tv` | KyqModel.agda:134 | generic | same, for TV; inherited dependant: TV | —
+| 55 | `loose-validity` | KyqModel.agda:150 | generic | F-2 countermodel; inherited dependant: TV | —
+| 56 | `loose-not-nonmalleable` | KyqModel.agda:153 | generic | F-2: validity does not give non-malleability; inherited dependant: TV | —
+| 57 | `covered-not-enough` | KyqModel.agda:170 | generic | RoundTrip × Covered does not give Faithful; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 58 | `validity-not-tv-sound` | KyqModel.agda:271 | generic | tv-sound needs NonMalleable; inherited dependant: TV | —
+| 59 | `one-arg-not-tv` | KyqModel.agda:176 | generic | a one-argument check is not TV; inherited dependant: TV | Rocq re-proved
+| 60 | `model-separates` | KyqModel.agda:186 | generic | NormSeparates witness; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 61 | `coarse-gate` | KyqModel.agda:208 | generic | constant-norm countermodel; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 62 | `coarse-rt` | KyqModel.agda:211 | generic | same; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 63 | `coarse-idem` | KyqModel.agda:214 | generic | same; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 64 | `coarse-norm-faithful` | KyqModel.agda:223 | generic | a dropping converter is Faithful≈ under a constant norm; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 65 | `coarse-not-separating` | KyqModel.agda:227 | generic | NormSeparates rules it out; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 66 | `drop-not-faithful` | KyqModel.agda:237 | generic | with separation, dropping is not faithful; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 67 | `wrap-roundtrip` | KyqModel.agda:254 | generic | Covered≈ has content; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 68 | `wrap-covered-image` | KyqModel.agda:257 | generic | same; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 69 | `wrap-not-covered` | KyqModel.agda:260 | generic | same; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 70 | `covered-vacuous` | KyqModel.agda:264 | generic | Covered≈ is vacuous at ⊥; inherited dependant: Faithful≈ (kyX, by statement only) | —
+| 71 | `hole-breaks-rt` | KyqProfile.agda:93 | kyq | I-JSON number-profile large-float hole | —
+| 72 | `r3-rt` | KyqProfile.agda:102 | kyq | R3 | —
+| 73 | `r3-excludes-hole` | KyqProfile.agda:105 | kyq | R3 | —
+| 74 | `r3-maximal` | KyqProfile.agda:109 | kyq | R3 | —
+| 75 | `toy-old-not-closed` | KyqProfile.agda:161 | kyq | toy number profile | —
+| 76 | `toy-r3-closed` | KyqProfile.agda:164 | kyq | toy number profile | —
+| 77 | `domR3B-sound` | KyqProfile.agda:125 | kyq | R3 is decidable | —
+| 78 | `domR3B-complete` | KyqProfile.agda:128 | kyq | R3 is decidable | —
+| 79 | `value-rt` | KyqProfile.agda:369 | kyq | profile lifted to value trees | —
+| 80 | `value-rt-old-fails` | KyqProfile.agda:388 | kyq | same | —
+| 81 | `allnum-canon` | KyqProfile.agda:404 | kyq | profile numerals under canon | —
+| 82 | `profile-roundtrip` | KyqProfile.agda:482 | kyq | ProfileFormat | —
+| 83 | `profile-closure` | KyqProfile.agda:485 | kyq | ProfileFormat | —
+| 84 | `old-closure-fails` | KyqProfile.agda:502 | kyq | ProfileFormat | —
+| 85 | `allB-sound` | KyqProfile.agda:439 | kyq | profile reference gate | —
+| 86 | `allB-complete` | KyqProfile.agda:456 | kyq | same | —
+| 87 | `profile-gate-closure` | KyqProfile.agda:498 | kyq | same, under R3 | —
+| 88 | `toy-gate` | KyqProfile.agda:544 | kyq, BORDERLINE | second non-vacuity witness for the generic TV, built on the profile toy | —
+| 89 | `toy-tv-in-dom` | KyqProfile.agda:548 | kyq, BORDERLINE | same | —
+| 90 | `toy-tv-refused` | KyqProfile.agda:555 | kyq, BORDERLINE | same | —
+| 91 | `toy-tv-outside-dom` | KyqProfile.agda:560 | kyq, BORDERLINE | same | —
+| 92 | `toy-check-noncanonical` | KyqProfile.agda:566 | kyq, BORDERLINE | same | —
+| 93 | `toy-check-canonical` | KyqProfile.agda:569 | kyq, BORDERLINE | same | —
+|===
+
+== What the move will need (not done here)
+
+* *Rocq and Lean.* mathesis admits a theorem only with an Agda proof
+  rechecked in Rocq and Lean. Of the 58 generic theorems, Rocq covers 15 of
+  58 (re-proved; their §2.2 state is in PROOF-STATUS, "Correspondence
+  register") and 43 of 58 have no Rocq leg; Lean covers 0 of 58.
+* *A named dependant per admission,* as listed above.
+* *Imports.* kyq's receipt would carry `(import …)` clauses for the generic
+  part at its pinned mathesis commit, through a `receipt_imports` hook
+  (PROOF-POLICY §8.5.1).
+* *Receipts.* The generic rows' kyq receipts become `superseded`, with a
+  reason, and mathesis issues fresh ones (ULTRAPLAN §12.3, P3). A Rocq leg
+  signed `RECONCILED` here does not carry over by itself: the statement
+  comparison travels with the theorem, and the new home's receipt must
+  derive its own grade.

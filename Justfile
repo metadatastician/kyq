@@ -97,7 +97,7 @@ proofs:
 proofs-agda:
     bash verification/proofs/run-proofs.sh agda
 
-# Rocq recheck leg (re-proved, BRIDGE-PENDING; prints DEVIATION DEV-2) and its controls
+# Rocq recheck leg (re-proved; §2.2 state from the receipt; prints DEVIATION DEV-2 off Guix) and its controls
 proofs-rocq:
     bash verification/proofs/run-proofs.sh rocq
 

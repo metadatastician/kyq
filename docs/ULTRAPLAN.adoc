@@ -718,6 +718,8 @@ D6 — KYAML strictness :: Unsupported constructs rejected explicitly (step 15),
 D7 — Missing-tool policy :: Conformance gates fail closed (step 23); no silent downgrade
 D8 — MetaManifold adapter centralisation :: First-party boundaries behind explicit adapters (step 24); no scattered `JSON.parse`
 D21 — Command surface :: **(a) gate commands only**: `check`, `fix`, `canon`, `validate`, `fmt`, `to-json`, `get` (owner ruling by selector, 2026-11-26). `from-json`, `set`, `del`, lint and Kubernetes schema stay proposals (G3).
+D13 — Theory home :: **Split** (owner ruling, 2026-12-25; recorded from the owner answer to the session selector of 2026-12-25 in Claude Code session `01J4QvDfz1YU7QHUKxFJhUN6`). The generic theory (canonical form, Faithful≈ and the two-argument TV theorems, on which kyq and kyX both depend) is to be admitted to the mathesis theory shelf under its admission rule and graded there; the kyq-profile part (I-JSON number profile, R3 limits, KYAML) stays in kyq and imports the generic part at a pinned commit. The classification of the 93 theorems is `docs/architecture/D13-THEORY-SPLIT.adoc` (generic 58 of 93, kyq-profile 35 of 93). The move is later work.
+D19 — Who signs a RECONCILED comparison :: **"A fresh agent session that did not draft the comparison checks each statement and signs RECONCILED"** (owner ruling, 2026-12-25; recorded from the owner answer to the session selector of 2026-12-25 in Claude Code session `01J4QvDfz1YU7QHUKxFJhUN6`). The ruling names no other signer. The drafting session of the Rocq comparison is `01J4QvDfz1YU7QHUKxFJhUN6` (`e174f8c`). `scripts/grade-receipt.sh` refuses a register row whose signer cell names that session; it checks the cell's text and cannot tell who wrote it.
 A-06 — Native fix :: **Fail closed, keep SPDX**: refuse a file whose comments cannot be kept, keep the leading header block byte for byte, replace each file atomically, never touch an invalid file (owner ruling by selector, 2026-11-26). Implemented in W5; see `docs/CAPABILITIES.adoc`.
 
 No mathematical proof is claimed in this plan; every guarantee above is stated
@@ -838,9 +840,9 @@ The reader derives every grade from receipts. No document asserts a grade (PROOF
 |P2. Not blocked by D13: if the spine moves, the new home issues fresh receipts and these become `superseded`, with a reason.
 
 |P4
-|Reconcile the 15 Rocq theorems. A reviewer who did not draft the comparison checks each statement against the Agda statement (§2.2) and records the comparison and the residual assumptions.
+|Reconcile the 15 Rocq theorems. A reviewer who did not draft the comparison checks each statement against the Agda statement (§2.2) and records the comparison and the residual assumptions. *Status 2026-12-25:* D19 ruled. The §2.2 records for all 15 are written (PROOF-STATUS, "Statement correspondence (§2.2), P4"), each pre-reviewed by two reviewer subagents that both judged the statements to correspond; the register, its parser in `grade-receipt.sh` and the Rocq run row (run 51488170558 on `a33f2fe`) are wired. Those reviewers ran under the drafting session's id, so they cannot sign under D19: signed `RECONCILED` 0 of 15, `BRIDGE-PENDING` 15 of 15. Remaining: a D19 signer signs.
 |The reader derives PWG-2i for those 15.
-|P3. Blocked on D19.
+|P3, D19 (ruled). Waits on a D19 signature.
 
 |P5
 |Run the transport probe (the §2 default arm) once, with a fixed bound: Agda2Dedukti and Lambdapi on one module, then export to Rocq. Record the versions, the logs and the outcome.
@@ -850,7 +852,7 @@ The reader derives every grade from receipts. No document asserts a grade (PROOF
 |P6
 |Cover the remaining 78 theorems in Rocq by re-proof (§12.4), one module at a time, with a statement comparison for each theorem.
 |A coverage check in `run-proofs.sh` maps each Agda theorem to one Rocq theorem. The reader derives PWG-2i for 93 of 93.
-|P4, P5. Rule D13 first, so that this large piece of work lands in its final home.
+|P4, P5. D13 is ruled (split): do the generic modules' Rocq work in, or for, its mathesis home, so that this large piece of work lands in its final home.
 
 |P7
 |Lean 4 leg: core library only, no Mathlib (§2), re-proved. Pin `lean-toolchain` to the Guix Lean. Add negative controls: `sorry`, a false lemma and `#print axioms`.
@@ -901,7 +903,7 @@ Extend the hand re-proved Rocq leg. Four reasons:
 
 D15 to D21 are proposed numbers. Each recommendation is a proposal, not a ruling.
 
-* D13, theory home: (a) autoformal-fidelity, (b) resource-algebra, (c) the mathesis theory shelf. Recommend (c): its deed owns "the theory that no single system owns", and it already runs pinned Guix Agda, Rocq and Lean lanes with receipts. Rule D13 before P6. Arm (a) was not assessed for this plan.
+* D13, theory home: *ruled 2026-12-25, split* (§11): the generic theory to the mathesis theory shelf, the kyq-profile part stays in kyq. The arms were (a) autoformal-fidelity, (b) resource-algebra, (c) the mathesis theory shelf; the recommendation was (c).
 * D20, implementation direction: Rust, with Creusot/Pearlite as the verifier for the code. Given on 2026-11-19 by the session requester. The candidate's `coordination.k9` already carries the invariant `rust-verification-stack` and cites an owner instruction for it. The owner confirms D20 as the ruling that supersedes D1, and adds it to §11.
 * D14, proof route for kyq's code: answered by D20 and PROOF-POLICY §1.2. No AffineScript row is needed.
 * D15, interim AffineScript execution path: lapsed under D20.
@@ -910,7 +912,7 @@ D15 to D21 are proposed numbers. Each recommendation is a proposal, not a ruling
 * Verus, Kani and Aeneas scopes for the Rust code: left to the owner. PROOF-POLICY §1.2 names Verus in the default toolset, so the ledger keeps those rows `OPEN` with that reason.
 * D17, the header and trivia gap: (a) extend the spine with a byte model, `b = h ++ c v`, (b) build a KYAML instance only for files with no header, (c) handle headers outside the theory. Recommend (a), because (b) refuses every file with an SPDX line.
 * D18, proposed ids JCS-10, JCS-11, TV-1 and FID-1: accept them into `docs/PROOF_OBLIGATIONS.adoc`, or keep them proposed. Recommend accepting all four. The spine already proves theorems for each of them (for JCS-10, only its accept-set half), so receipts can cite them.
-* D19, who signs a `RECONCILED` comparison (P4): recommend a person, or an agent session that did not draft the comparison.
+* D19, who signs a `RECONCILED` comparison (P4): *ruled 2026-12-25* (§11): a fresh agent session that did not draft the comparison. Two proposals beside it, not part of the ruling: (i) whether the owner may also sign; (ii) binding the signature to its origin in `--check`. The elegant arm of (ii) is a check that the commit setting a row to `RECONCILED` is signed by a key the repository trusts and names the signing session. It is not built: `main` takes squash merges, its commits show signature status `E` (no allowed-signers file), and nothing yet ties a key or a trailer to one agent session, so the gate today checks the signer cell's text only.
 
 === 12.6 First five work items
 
@@ -1093,7 +1095,7 @@ Boxes updated on 2026-12-05 from the evidence at `main` `17d69a4`. Section 13.1 
 * [ ] Establish strict DEED and dual K9 enforcement with actual validators.
 * [ ] Publish and smoke-test a standalone multi-platform distribution.
 * [ ] Demonstrate four-format estate adoption with no unsafe migrations.
-* [ ] Complete independently claimed formal/PWG grades, or label OPEN. PWG-3 for 93 of 93 from the receipt (P3, PR #45); PWG-2i and higher stay OPEN (P4 waits on D19, P6 on D13).
+* [ ] Complete independently claimed formal/PWG grades, or label OPEN. PWG-3 for 93 of 93 from the receipt (P3, PR #45); PWG-2i and higher stay OPEN (D13 and D19 ruled 2026-12-25; P4 waits on a D19 signature for the 15 pre-reviewed comparisons, P6 on the D13 move).
 * [ ] Close issues #11/#16 only on receipts; reconcile #4/#5.
 
 === 13.8 Source and review links

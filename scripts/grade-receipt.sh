@@ -58,11 +58,27 @@ AGDA_DIR="verification/proofs/agda"
 STATUS_FILE="docs/status/PROOF-STATUS.adoc"
 
 # The Agda theorems the Rocq leg re-proves (KyqSpine.v). Each is re-proved
-# with no axioms (coqchk -o), but its statement is not yet reconciled with
-# the Agda one, so it is BRIDGE-PENDING and counts toward no grade.
+# with no axioms (coqchk -o). A re-proved leg is BRIDGE-PENDING, and counts
+# toward no grade, until its §2.2 statement comparison is signed RECONCILED.
 ROCQ_REPROVED="leq-total leq-antisym leq-trans canon-nf nf-fixed canon-idem
 sorted-unique isort-unique no-unique-without-distinct canon-resp nf-unique
 tv-sound tv-complete tv-iff one-arg-not-tv"
+
+# The subset of ROCQ_REPROVED whose comparison a D19 signer has signed
+# RECONCILED (owner ruling D19, 2026-12-25: "a fresh agent session that did
+# not draft the comparison checks each statement and signs RECONCILED").
+# The signed record is the
+# "Correspondence register" table in PROOF-STATUS "Rocq leg";
+# receipt_recorded_legs reads it on its own, and the generator refuses the
+# receipt when the two differ. Empty: the 15 comparisons are pre-reviewed
+# but not yet signed by a D19 signer.
+ROCQ_RECONCILED=""
+
+# The session that drafted the comparison (commit e174f8c, PR #29). D19
+# bars it, and any agent running under its id, from signing. The gate can
+# only refuse a signer cell whose text names it: it checks text, not who
+# wrote the cell (PROOF-STATUS, "What the gate checks, and what it cannot").
+DRAFTING_SESSION="01J4QvDfz1YU7QHUKxFJhUN6"
 
 # One claim per Agda theorem of the census (PROOF-STATUS "Claims"), by module.
 THEOREMS="leq-total leq-antisym leq-trans
@@ -86,10 +102,16 @@ value-rt value-rt-old-fails allnum-canon profile-roundtrip profile-closure old-c
 allB-sound allB-complete profile-gate-closure
 toy-gate toy-tv-in-dom toy-tv-refused toy-tv-outside-dom toy-check-noncanonical toy-check-canonical"
 
+_in_list() { [[ " $(tr '\n' ' ' <<< "$2") " == *" $1 "* ]]; }
 receipt_claims() {
   local id rocq
+  for id in $ROCQ_RECONCILED; do
+    _in_list "$id" "$ROCQ_REPROVED" || receipt_die "ROCQ_RECONCILED names $id, which the Rocq leg does not re-prove"
+  done
   for id in $THEOREMS; do
-    if [[ " $(tr '\n' ' ' <<< "$ROCQ_REPROVED") " == *" $id "* ]]; then
+    if _in_list "$id" "$ROCQ_RECONCILED"; then
+      rocq='re-proved|RECONCILED'
+    elif _in_list "$id" "$ROCQ_REPROVED"; then
       rocq='re-proved|BRIDGE-PENDING'
     else
       rocq='unavailable|n/a'
@@ -120,7 +142,7 @@ receipt_trusted_base() {
 receipt_invocation() {
   case "$1" in
     agda) printf '%s\n' 'agda --safe --without-K --cubical-compatible --no-libraries All.agda' ;;
-    rocq) printf '%s\n' 'coqc KyqSpine.v && coqchk -o' ;;
+    rocq) printf '%s\n' 'coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine' ;;
     lean) printf '%s\n' 'lean (no source yet)' ;;
     *) receipt_die "no invocation for $1" ;;
   esac
@@ -142,8 +164,50 @@ receipt_status_ids() {
   awk '/^\| Agda result \(module\)/{f=1; next} f && /^\|===/{exit} f && /^\| `/' "$STATUS_FILE" \
     | awk -F' \\| ' '{print $1}' | sed 's/([^)]*)//g' | grep -o '`[^`]*`' | tr -d '`'
 }
-# No recheck leg is RECONCILED yet.
-receipt_recorded_legs() { :; }
+# The signed legs record: the "Correspondence register" table of the
+# proof-status file, one row per Rocq-covered theorem,
+#   | `agda-id` | `rocq_name` | pre-review | D19 signer | §2.2 state
+# and the census line under it,
+#   Register census: `RECONCILED` N of 15; `BRIDGE-PENDING` M of 15.
+# It prints the ids whose state is RECONCILED. It reads the file on its own,
+# not ROCQ_RECONCILED, so the generator's cross-check compares two records.
+# Fail-closed (D19): refused are a register that does not list exactly the
+# ROCQ_REPROVED ids; a state other than BRIDGE-PENDING or RECONCILED; a
+# RECONCILED row whose signer cell is not "session `ID`, YYYY-MM-DD"; a
+# signer cell that names the drafting session; and a census line that is
+# missing or differs from the rows. These are checks of text: they cannot
+# tell who wrote a cell.
+_register_rows() {
+  awk '/^\| Agda theorem \| Rocq theorem \|/{f=1; next} f && /^\|===/{exit} f && /^\| `/' "$STATUS_FILE" \
+    | awk -F' [|] ' '{ id=$1; sub(/^[|] /, "", id); gsub(/`/, "", id); st=$5; sub(/[ ]*$/, "", st); print id "|" $4 "|" st }'
+}
+_register_census() {
+  awk '/^\| Agda theorem \| Rocq theorem \|/{f=1} f && /^Register census: /{print; exit}' "$STATUS_FILE"
+}
+receipt_recorded_legs() {
+  local rows id signer state listed census n_rec=0 n_bp=0 total
+  rows="$(_register_rows)"
+  [[ -n "$rows" ]] || receipt_die "no Correspondence register found in $STATUS_FILE"
+  listed="$(cut -d'|' -f1 <<< "$rows" | LC_ALL=C sort)"
+  [[ "$listed" == "$(tr ' ' '\n' <<< "$ROCQ_REPROVED" | grep . | LC_ALL=C sort)" ]] \
+    || receipt_die "the Correspondence register does not list exactly the Rocq-covered theorems"
+  while IFS='|' read -r id signer state; do
+    [[ "$signer" != *"$DRAFTING_SESSION"* ]] || receipt_die "$id: signed by the drafting session $DRAFTING_SESSION (D19 bars it)"
+    case "$state" in
+      BRIDGE-PENDING) n_bp=$((n_bp + 1)) ;;
+      RECONCILED)
+        [[ "$signer" =~ ^session\ \`[A-Za-z0-9_]+\`,\ [0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] \
+          || receipt_die "$id: RECONCILED without a D19 signer (got: $signer)"
+        n_rec=$((n_rec + 1))
+        printf '%s\n' "$id" ;;
+      *) receipt_die "$id: unknown correspondence state in the register: $state" ;;
+    esac
+  done <<< "$rows"
+  total="$(wc -w <<< "$ROCQ_REPROVED" | tr -d ' ')"
+  census="$(_register_census)"
+  [[ "$census" == "Register census: \`RECONCILED\` $n_rec of $total; \`BRIDGE-PENDING\` $n_bp of $total." ]] \
+    || receipt_die "the register census line does not match its rows (rows give RECONCILED $n_rec, BRIDGE-PENDING $n_bp of $total; got: ${census:-none})"
+}
 
 # shellcheck source=/dev/null
 . "$RECEIPT_STD/scripts/proof-receipt.sh"

@@ -4,19 +4,16 @@
 
 [IMPORTANT]
 ====
-*Provisional placement.* This is theory: statements true of any
-implementation of the I-JSON/JCS canoniser (PROOF-POLICY §1). Its home is not
-yet ruled (owner decision D13). It lives here only until D13 is ruled, and
-then *moves to the theory home* with its Rocq leg, its negative controls and
-its receipts. kyq would then keep a pointer, not a copy.
-
-D13 is open. design.md offered (a) `hyperpolymath/autoformal-fidelity`, which
-already owns `Crossing`, labelled the elegant arm; (b) resource-algebra;
-(c) the mathesis theory shelf. verify-canon M8 found that (c) was misstated:
-the mathesis deed's IS-NOT is about being a checker, while its `:owns` and
-`:purpose` include "the theory that no single system owns" (THY-1), which
-Faithful≈/FID-1 plausibly is. M8 asks for the elegant arm to be re-assessed.
-This README therefore recommends no arm.
+*Placement (owner ruling D13, 2026-12-25: split).* The generic part of this
+spine (the canonical form, Faithful≈ and the two-argument TV theorems,
+which kyq and kyX both depend on) is to be admitted to the mathesis theory
+shelf and graded there. The kyq-profile part (the I-JSON number profile, the
+R3 limits, KYAML) stays in kyq and will import the generic part at a pinned
+commit. `docs/architecture/D13-THEORY-SPLIT.adoc` classifies the 93
+theorems: generic 58 of 93 (`KyqOrder`, `KyqValue`, `KyqUnique`,
+`KyqRecursive`, `KyqCodec`, `KyqModel`), kyq-profile 35 of 93
+(`KyqMeasure`, `KyqProfile`). The move has not been made; until it is, the
+whole spine, its Rocq leg, its controls and its receipt stay here.
 ====
 
 toc::[]
@@ -240,7 +237,15 @@ must not be.
   quantified one-argument statement, refuted there by `one_arg_not_tv`).
 * Lean: none. See `docs/status/PROOF-STATUS.adoc`.
 
-=== Statement correspondence, Agda ↔ Rocq (drafted by an agent; BRIDGE-PENDING)
+=== Statement correspondence, Agda ↔ Rocq (first draft, kept as history)
+
+This is the first draft, written in commit `e174f8c` by session
+`01J4QvDfz1YU7QHUKxFJhUN6`. The current §2.2 record, with both statements
+quoted, the residual assumptions and the D19 signature status of each
+theorem, is `docs/status/PROOF-STATUS.adoc`, "Statement correspondence
+(§2.2), P4". Two corrections found there: `SameEl` is a product of two
+Π-types, not Σ-valued; and the `one-arg-not-tv` deviation is bridged by
+`isNF-sound`/`isNF-complete` and `c i` reducing to `canon i`.
 
 [cols="1,1,3",options="header"]
 |===

@@ -35,7 +35,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "leq-antisym" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -58,7 +68,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "leq-trans" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -81,7 +101,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "canon-nf" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -104,7 +134,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "nf-fixed" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -127,7 +167,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "canon-idem" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -150,7 +200,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "nf-covered" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -265,7 +325,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "isort-unique" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -288,7 +358,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "no-unique-without-distinct" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -311,7 +391,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "canon-resp" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -334,7 +424,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "canon-resp-needs-wf" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -380,7 +480,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "canon-wf" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -771,7 +881,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "tv-complete" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -794,7 +914,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "tv-iff" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -817,7 +947,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "closure" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
@@ -1369,7 +1509,17 @@
                  (file :path "verification/proofs/agda/KyqUnique.agda" :sha256 "4b3f3549f6b9a4609cd8215016fcd9c4d30f28b88fefa87338fd20826f039a13")
                  (file :path "verification/proofs/agda/KyqValue.agda" :sha256 "0f7b5420c614da6ffc3af567ff9215d8e8353ec1a8b5fe417515efc80350cba3"))
                (axioms)))
-    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING)
+    (leg :prover rocq :route re-proved :token proven :state BRIDGE-PENDING
+      ; the run reported: coqc -R . KyqProofs KyqSpine.v: exit 0; 15/15 theorems closed under the global context; coqchk -o KyqProofs.KyqSpine: accepted, axioms <none>; controls refused: 2/2; PASS: Rocq leg (re-proved, BRIDGE-PENDING: not counted towards a grade)
+      (receipt :run "https://github.com/metadatastician/kyq/actions/runs/51488170558/job/159117057862"
+               :commit "a33f2fe420c8a85d4f1f2c7aa443ccf3e36db9f5"
+               :checker "coqc 8.18.0 (Guix, verification/proofs/channels.scm)"
+               :invocation "coqc -R . KyqProofs KyqSpine.v && coqchk -o -silent -R . KyqProofs KyqProofs.KyqSpine"
+               :inputs-sha256 "102c2201c186523a3a71ff00e46348d15602f9e5d786250dd3823560888a1d23"
+               :state current
+               (inputs-manifest
+                 (file :path "verification/proofs/rocq/KyqSpine.v" :sha256 "7f5423700dd53702d68043f525a9f8476b2e530f0507d292c342dbe09e843659"))
+               (axioms)))
     (leg :prover lean :route unavailable :reason "no Lean leg yet: the Lean runner reports OPEN"))
   (claim :id "model-separates" :pwg PWG-3 :foundation-diverse #f
     (leg :prover agda :route source :token proven :state AGDA-VERIFIED
