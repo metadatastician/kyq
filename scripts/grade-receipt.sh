@@ -70,9 +70,11 @@ tv-sound tv-complete tv-iff one-arg-not-tv"
 # The signed record is the
 # "Correspondence register" table in PROOF-STATUS "Rocq leg";
 # receipt_recorded_legs reads it on its own, and the generator refuses the
-# receipt when the two differ. Empty: the 15 comparisons are pre-reviewed
-# but not yet signed by a D19 signer.
-ROCQ_RECONCILED=""
+# receipt when the two differ. All 15 signed by session
+# 01J4QvDfWt9LaafwYz764JZK on 2026-12-25 (PROOF-STATUS, "D19 signature").
+ROCQ_RECONCILED="leq-total leq-antisym leq-trans canon-nf nf-fixed canon-idem
+sorted-unique isort-unique no-unique-without-distinct canon-resp nf-unique
+tv-sound tv-complete tv-iff one-arg-not-tv"
 
 # The session that drafted the comparison (commit e174f8c, PR #29). D19
 # bars it, and any agent running under its id, from signing. The gate can

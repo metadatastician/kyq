@@ -840,7 +840,7 @@ The reader derives every grade from receipts. No document asserts a grade (PROOF
 |P2. Not blocked by D13: if the spine moves, the new home issues fresh receipts and these become `superseded`, with a reason.
 
 |P4
-|Reconcile the 15 Rocq theorems. A reviewer who did not draft the comparison checks each statement against the Agda statement (§2.2) and records the comparison and the residual assumptions. *Status 2026-12-25:* D19 ruled. The §2.2 records for all 15 are written (PROOF-STATUS, "Statement correspondence (§2.2), P4"), each pre-reviewed by two reviewer subagents that both judged the statements to correspond; the register, its parser in `grade-receipt.sh` and the Rocq run row (run 51488170558 on `a33f2fe`) are wired. Those reviewers ran under the drafting session's id, so they cannot sign under D19: signed `RECONCILED` 0 of 15, `BRIDGE-PENDING` 15 of 15. Remaining: a D19 signer signs.
+|Reconcile the 15 Rocq theorems. A reviewer who did not draft the comparison checks each statement against the Agda statement (§2.2) and records the comparison and the residual assumptions. *Status 2026-12-25:* D19 ruled. The §2.2 records for all 15 are written (PROOF-STATUS, "Statement correspondence (§2.2), P4"), each pre-reviewed by two reviewer subagents that both judged the statements to correspond; the register, its parser in `grade-receipt.sh` and the Rocq run row (run 51488170558 on `a33f2fe`) are wired. Those reviewers ran under the drafting session's id, so they cannot sign under D19. *Signed 2026-12-25* by session `01J4QvDfWt9LaafwYz764JZK` (PROOF-STATUS, "D19 signature"): `RECONCILED` 15 of 15, `BRIDGE-PENDING` 0 of 15; the reader derives PWG-2i for those 15. Remaining: CI `--check` and review of the signing pull request (§8.5.1).
 |The reader derives PWG-2i for those 15.
 |P3, D19 (ruled). Waits on a D19 signature.
 
@@ -955,8 +955,9 @@ platform, budget, governance, differential and proof-spine jobs.
 The differential harness *explicitly permits 12 known R3 number-policy
 mismatches*, so a green job is not full equality. A green proof-spine
 workflow still permits the unavailable Lean leg to be OPEN, and
-93/93 Agda items derive PWG-3 from the receipt (2026-11-26), not higher,
-with 15 Rocq reproofs BRIDGE-PENDING. Source code/parser refinement is not established by
+93/93 Agda items derive at least PWG-3 from the receipt (2026-11-26); the
+15 with a Rocq re-proof derive PWG-2i once their D19 signature (2026-12-25)
+is accepted, and none is higher. Source code/parser refinement is not established by
 those theory proofs. DEED/K9 workflow strict:false actions are advisory,
 not a fail-closed grammar receipt.
 
@@ -1095,7 +1096,7 @@ Boxes updated on 2026-12-05 from the evidence at `main` `17d69a4`. Section 13.1 
 * [ ] Establish strict DEED and dual K9 enforcement with actual validators.
 * [ ] Publish and smoke-test a standalone multi-platform distribution.
 * [ ] Demonstrate four-format estate adoption with no unsafe migrations.
-* [ ] Complete independently claimed formal/PWG grades, or label OPEN. PWG-3 for 93 of 93 from the receipt (P3, PR #45); PWG-2i and higher stay OPEN (D13 and D19 ruled 2026-12-25; P4 waits on a D19 signature for the 15 pre-reviewed comparisons, P6 on the D13 move).
+* [ ] Complete independently claimed formal/PWG grades, or label OPEN. PWG-3 for 93 of 93 from the receipt (P3, PR #45); PWG-2i for the 15 Rocq-covered theorems, signed by a D19 signer on 2026-12-25 (P4, pending CI and review); PWG-2i for the other 78 and every higher rung stay OPEN (P6 waits on the D13 move).
 * [ ] Close issues #11/#16 only on receipts; reconcile #4/#5.
 
 === 13.8 Source and review links
