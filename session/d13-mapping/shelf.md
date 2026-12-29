@@ -1,5 +1,7 @@
 # D13 / shelf: how a theorem enters and is graded on the mathesis theory shelf
 
+> Working map of 2026-12-26, kept as it was read then, apart from removing a private repository's name and details. Where it differs from `design.md` or `critiques.md` (2026-12-28), those two are right.
+
 Ground: mathesis `857b8b5` (I ran `git fetch --unshallow`, as the task allowed; nothing else in the repos was changed). Standards were read at the commit mathesis pins, `metadatastician/standards@b8b20d6`, cloned sparse to `/tmp/claude-0/s/136293569750/scratchpad/d13/shelf/std-pin`. The `deed_lint.js` and `proof-receipt.sh` digests match the pins. Every "ran" below was executed with bun 1.x. Every "read" is from source only.
 
 ## 0. Findings that block or shape D13 (most severe first)
@@ -16,10 +18,10 @@ Ground: mathesis `857b8b5` (I ran `git fetch --unshallow`, as the task allowed; 
      - A red golden path therefore never yields rows, and `--record` needs those rows.
    - The way out, which I verified on a scratch copy (`.../d13/shelf/mcopy`): `grade-receipt.sh --write` writes an honest receipt in which all five claims are PWG-3. `--check` then passes: the git checks of §8.5.3 hold, the reader accepts it, and the negative control passes.
    - Consequence for D13: any new theorem family added to the Rocq or Lean MANIFEST stales **every** claim's Rocq and Lean legs again, until one green run on main is recorded (`proof-receipt.sh:162`, "A current run checks every claim with its leg").
-2. **kyX cannot be named as a dependant.**
-   - `gh api repos/metadatastician/kyx` gives `private`. kyX is also absent from `docs/atlas/census/repos.jsonl`; kyq is listed public at line 422.
+2. **The private sibling cannot be named as a dependant.**
+   - It is private, and also absent from `docs/atlas/census/repos.jsonl`; kyq is listed public at line 422.
    - `validateAdmissions` refuses a non-public or unlisted dependant (`scripts/registry/theory.mjs:48`).
-   - So the "Faithful≈ → kyX deed" dependant in kyq's D13-THEORY-SPLIT.adoc:36-41 fails condition 3 as gated. Usable dependants today are:
+   - So the "Faithful≈ → the sibling's deed" dependant in kyq's D13-THEORY-SPLIT.adoc:36-41 fails condition 3 as gated. Usable dependants today are:
      - `metadatastician/standards` (D306, `3-practice/JSON-POLICY.adoc`);
      - `metadatastician/kyq` (the TV gate).
    - Each admission has exactly **one** dependant object, `{repository, path, rule}`, closed fields (`theory.mjs:19,45-49`).
@@ -210,7 +212,7 @@ Ground: mathesis `857b8b5` (I ran `git fetch --unshallow`, as the task allowed; 
 9. `docs/theory/admissions.jsonl`: one record per claim.
 10. `docs/theory/generated/index.adoc`, `docs/atlas/generated/registry.adoc` and `bridges.adoc`, via `claims-registry.mjs build`.
 11. `docs/theory/ledger.jsonl`, via `just theory-ledger "…"`.
-12. `docs/atlas/census/repos.jsonl`, only if a dependant repository is missing. It is an input refreshed from the GitHub listing (`scripts/census/run-census.sh:6-12`). kyX would also need to be public.
+12. `docs/atlas/census/repos.jsonl`, only if a dependant repository is missing. It is an input refreshed from the GitHub listing (`scripts/census/run-census.sh:6-12`). The private sibling would also need to be public.
 13. Prose:
     - `docs/theory/README.adoc:74-75` (next candidates);
     - `mathesis_chora.deed:357` (anchor `:owns`). If CLAUDE.md is generated from that field, run `just claude-md` / `validate-claude-md`.

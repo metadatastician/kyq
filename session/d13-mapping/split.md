@@ -1,6 +1,8 @@
 # D13 split analysis (label: split)
 
-Inputs, read-only: kyq `6ab1249`, mathesis `857b8b5`, kyx `e40d951`, standards `d11542d` (public clone at `/tmp/claude-0/s/136293569750/scratchpad/d13/standards`). Nothing was edited in any repo. I typechecked nothing: every finding below comes from reading the sources, and no checker was run.
+> Working map of 2026-12-26, kept as it was read then, apart from removing a private repository's name and details. Where it differs from `design.md` or `critiques.md` (2026-12-28), those two are right.
+
+Inputs, read-only: kyq `6ab1249`, mathesis `857b8b5`, standards `d11542d` (public clone at `/tmp/claude-0/s/136293569750/scratchpad/d13/standards`). Nothing was edited in any repo. I typechecked nothing: every finding below comes from reading the sources, and no checker was run.
 
 ## 0. Summary
 
@@ -13,10 +15,10 @@ Inputs, read-only: kyq `6ab1249`, mathesis `857b8b5`, kyx `e40d951`, standards `
 * **One row is labelled inconsistently: row 81, `allnum-canon`.** By statement and by graph it is exactly the `canon-measure` case: generic, with only kyq-profile dependants. It should read *kyq, BORDERLINE*, which makes BORDERLINE 8 of 93. The generic count stays 58 of 93.
 * **The `toy-*` rows (88-93) are forced into kyq by the import graph,** not borderline by condition 3. Moving them would drag the number profile along.
 * **All 15 Rocq theorems are generic.** `KyqSpine.v` moves whole. kyq keeps no Rocq file (§5).
-* **Condition 3 dependants are weaker than the ruling's wording.** kyX at `e40d951` depends on none of the spine.
+* **Condition 3 dependants are weaker than the ruling's wording.** The private sibling at `e40d951` depends on none of the spine.
   * The canonical-form family has an estate-rule dependant: standards JSON-POLICY J-1, though by statement only.
   * The TV family's only consumer is kyq itself.
-  * The Faithful≈ family has no consumer anywhere. kyX states the property in prose and plans an Agda model.
+  * The Faithful≈ family has no consumer anywhere. The private sibling states the property in prose and plans an Agda model.
   * The test the D13 file applies to `canon-measure` ("fails condition 3 until a dependant outside kyq is named") would, applied evenly, also catch the TV and Faithful≈ families (§6). This report does not decide that.
 
 ## 1. Module import graph (Agda)
@@ -165,23 +167,23 @@ Mathesis admission also asks, procedurally, for a Lean re-proof before admission
 
 ## 6. Condition 3: named dependants per generic family
 
-The admission record holds **one** dependant `{repository, path, rule}` (theory.mjs:18-19, 45-49). The repository must be public **and listed** in `docs/atlas/census/repos.jsonl` (theory.mjs:48). `metadatastician/standards` (repos.jsonl:437) and `metadatastician/kyq` (:422) are listed. `metadatastician/kyx` is **not**, so a kyX dependant would fail `just registry-check` until the census is refreshed.
+The admission record holds **one** dependant `{repository, path, rule}` (theory.mjs:18-19, 45-49). The repository must be public **and listed** in `docs/atlas/census/repos.jsonl` (theory.mjs:48). `metadatastician/standards` (repos.jsonl:437) and `metadatastician/kyq` (:422) are listed. The private sibling repository is **not**, so naming it as dependant would fail `just registry-check` until the census is refreshed.
 
 **A. Canonical form, order, uniqueness (rows 1-20; 20 of 58).**
 * standards: `3-practice/JSON-POLICY.adoc`, Rule J-1 (lines 37-49): "no duplicate member names … members sorted by UTF-16 code unit". The verdict "canonical when its bytes are the JCS form of a valid I-JSON document" (lines 189-190) presupposes a total order and a unique canonical form for distinct-named input. That is `leq-*`, `nf-unique`, `canon-resp`, and `no-unique-without-distinct` for the proviso. The dependence is **by statement**: J-1 does not cite the spine. This is the D306 dependant D13 names (D13-THEORY-SPLIT.adoc:34-36).
 * kyq: `docs/PROOF_OBLIGATIONS.adoc` Thm JCS-1 (:254), JCS-5 (:279), JCS-6 (:286); `docs/ULTRAPLAN.adoc:888` (the W9 Pearlite contracts state "member order, duplicate-key refusal, canon idempotence").
-* kyX: **none.** The only JCS reference in kyX is the estate gate script that every repository runs (`benches/template_bench.sh:34`, `scripts/check-ijson-jcs.sh`), which consumes J-1, not the theorems.
+* The private sibling: **none.**
 * `hyperpolymath/ijson-jcs` (the J-1 implementation): not checked here, so not claimed.
 
 **B. Two-argument TV, gate and closure (rows 33-42, 50-56, 58-59; 19 of 58).**
 * kyq: `conformance/tv/tv.js:18` states `tv(in,out)=OK ⇔ in ∈ Dom ∧ out = c(p in)`, which is `tv-iff`. That file calls itself "UNVERIFIED … the executable design of the later verified Idris2 checker" (:4-5) and is ungraded test evidence (ULTRAPLAN.adoc:880). Other kyq references: ULTRAPLAN.adoc:886 (W4 runs `tv.js`, "TV-1"); TV-1 is only a *proposed* id (ULTRAPLAN.adoc:914, D18 not ruled).
-* kyX: **none.** There is no TV in `src/`, tests or docs at `e40d951`.
+* The private sibling: **none.**
 * standards: no rule found that names translation validation. The only hit, `docs/proposals/guest-region-contract.adoc:232`, is unrelated.
 * So the only consumer is kyq. Whether kyq's gate counts as "an estate interface", as the routing rule `3-practice/DATA-FORMAT-ROUTING.adoc` §2 makes kyq the estate's gate, is for the admission record to argue.
 
 **C. Faithful≈, declared loss, FID-1 (rows 43-49, 57, 60-70; 19 of 58).**
-* kyX, **by statement only**: `kyx_chora.deed:574` (`unique-strength`: "every field preserved by table or recorded as dropped, never invented"), and the unstarted plan `docs/status/ROADMAP.adoc:43-44` ("an Agda model of the smallest family's field table (source recoverable from carried fields and residue)"). kyX's `verification/proofs/agda/` holds only the template `Properties.agda` (MANIFEST:7). It neither imports nor cites the spine, as D13-THEORY-SPLIT.adoc:37-41 already records. kyX does not depend on any of this today.
-* standards, candidate by statement: `1-formats/deed/mappings/README.adoc:16-23` (field table: "Anything not in the table does not translate"; drop doctrine). This is the rule kyX implements, but it does not cite the spine.
+* The private sibling, **by statement only**: it states the property in prose and plans a model. It neither imports nor cites the spine, so it does not depend on any of this today. (Details removed: the repository is private.)
+* standards, candidate by statement: `1-formats/deed/mappings/README.adoc:16-23` (field table: "Anything not in the table does not translate"; drop doctrine). This is the rule the private sibling implements, but it does not cite the spine.
 * kyq: no consumer. FID-1 is a proposed id only (ULTRAPLAN.adoc:914). kyq has no converter claim that uses `Crossing`.
 
 **Consistency point, not decided here.** D13 keeps `canon-measure` in kyq because "only the R3 budgets depend on it … until a dependant outside kyq is named" (D13-THEORY-SPLIT.adoc:73-75). Applied evenly:
@@ -189,7 +191,7 @@ The admission record holds **one** dependant `{repository, path, rule}` (theory.
 * family C has no wired dependant at all;
 * only family A has an estate-rule dependant (by statement).
 
-The ruling's premise that "kyq AND kyX depend on" the generic theory holds for kyX only as an intention, not a dependency. If the admission records require a wired dependant, the immediately admissible set is family A (20 of 58, before the Lean legs). B and C wait for kyq's TV-1/FID-1 to be accepted (D18), and for kyX to cite them and be listed in the census. If by-statement dependants count, all 58 qualify once each record says "by statement". The owner or the admission record must choose.
+The ruling's premise that both kyq and the sibling depend on the generic theory holds for the private sibling only as an intention, not a dependency. If the admission records require a wired dependant, the immediately admissible set is family A (20 of 58, before the Lean legs). B and C wait for kyq's TV-1/FID-1 to be accepted (D18), and for the private sibling to cite them and be listed in the census. If by-statement dependants count, all 58 qualify once each record says "by statement". The owner or the admission record must choose.
 
 ## 7. Other observations (outside the brief, reported, not acted on)
 
