@@ -1,6 +1,8 @@
 # D13 / receipts: how grades and receipts migrate when the generic spine moves to mathesis
 
-Sources read (read-only): kyq `6ab1249` (`6ab124976c19…`), mathesis `857b8b5`, kyx `e40d951`, standards `d11542d` (HEAD, cloned to scratch). Cited `PROOF-POLICY` lines are standards HEAD `3-practice/PROOF-POLICY.adoc`. Cited `proof-receipt.sh` lines are standards HEAD unless a pin is named.
+> Working map of 2026-12-26, kept as it was read then, apart from removing a private repository's name and details. Where it differs from `design.md` or `critiques.md` (2026-12-28), those two are right.
+
+Sources read (read-only): kyq `6ab1249` (`6ab124976c19…`), mathesis `857b8b5`, standards `d11542d` (HEAD, cloned to scratch). Cited `PROOF-POLICY` lines are standards HEAD `3-practice/PROOF-POLICY.adoc`. Cited `proof-receipt.sh` lines are standards HEAD unless a pin is named.
 
 **Pins differ.** kyq pins standards `745fc744` (2026-11-18): `scripts/grade-receipt.sh:27`. mathesis pins `b8b20d66` (2026-12-08): `scripts/registry/claims-registry.mjs:81`.
 
@@ -27,7 +29,7 @@ Sources read (read-only): kyq `6ab1249` (`6ab124976c19…`), mathesis `857b8b5`,
 5. **mathesis's own rules block a naive admission.**
    - Its README procedure re-proves in Rocq *and* Lean before admission (`docs/theory/README.adoc:24-25, 66-67`). Lean covers 0 of 58 and Rocq 15 of 58 (`D13-THEORY-SPLIT.adoc:191-194`).
    - Its receipt hook hardcodes both legs RECONCILED for every claim (`grade-receipt.sh:63-68`), and its legs record needs two RECONCILED rows (`:166-167`).
-   - Its census inventory has no `metadatastician/kyx`, so an admission that names kyX as the dependant is refused (`scripts/registry/theory.mjs:47`; `docs/atlas/census/repos.jsonl` lists kyq and standards as public, and not kyx).
+   - Its census inventory has no entry for the private sibling repository, so an admission that names it as the dependant is refused (`scripts/registry/theory.mjs:47`; `docs/atlas/census/repos.jsonl` lists kyq and standards as public, and not that one).
 
 ---
 
@@ -172,7 +174,7 @@ In every option kyq's own Agda run type-checks the imported mathesis modules und
 - Add the generic Agda modules and the Rocq file under `verification/proofs/`, gated in the MANIFESTs.
 - Move or rename them with the identity-witness script of Q2, and move the matching negative controls.
 - Add no claim pins yet. Gated modules without admission already have precedent: `Token*` is gated (`agda/MANIFEST`) and not admitted (README:74-75).
-- Refresh the census inventory so `metadatastician/kyx` is listed.
+- (Dropped: a private repository cannot be listed in the census.)
 
 **M2 (mathesis PR, after M1's `main` CI run).**
 - Record the agda and rocq rows from that main run with `--record`.
